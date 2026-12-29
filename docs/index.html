@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BESS Market Hub</title>
+<style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#0b2545;--mute:#56707f;--line:#cfdde2;--teal:#0f7c80}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#081a2e;--card:#0e2742;--ink:#e6f1f4;--mute:#93adbb;--line:#1f4060;--teal:#3fc1c0}}
+body{margin:0 auto;max-width:1100px;padding:20px;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+h1{font-stretch:condensed;margin:0 0 4px}a{color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.kpi{flex:1;min-width:140px;border-top:4px solid var(--teal);background:var(--card);padding:10px}.kpi b{display:block;font-size:28px}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:7px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+/* duration drawn as a battery: each cell is one hour */
+.bar{display:inline-block;height:12px;background:repeating-linear-gradient(90deg,var(--teal) 0 10px,transparent 10px 12px);margin-right:6px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);max-width:520px;width:90%}
+</style></head><body>
+<h1>BESS Market Hub</h1>
+<div>AI-extracted from news. Verify against the source before use. <a href="files/BESS_Tracker.xlsx">Download Excel</a> or <a href="files/BESS_Brief_latest.docx">latest Word brief</a>.</div>
+<div class="row" id="kpis"></div><div class="row" id="filters"></div>
+<div class="wrap"><table><thead><tr><th>Project</th><th>Country</th><th>MW / MWh</th><th>Duration</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<dialog id="d"><div id="spec"></div><div class="row"><button id="copy">Copy sizing spec</button><form method="dialog"><button>Close</button></form></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text??"";parent&&parent.append(e);return e};
+const band=h=>h==null?"Unknown":h<3?"Up to 3 h":h<6?"3 to 6 h":"6 h and longer";
+let all=[],current;
+const F={region:["Region",p=>p.region],duration:["Duration",p=>band(p.duration_hrs)],revenue:["Revenue model",p=>p.revenue_model||"Unknown"],status:["Status",p=>p.status||"Unknown"]};
+function draw(){
+  const list=all.filter(p=>Object.entries(F).every(([k,[,f]])=>!$(k).value||f(p)===$(k).value));
+  const sum=k=>(list.reduce((a,p)=>a+(p[k]||0),0)/1000).toFixed(1);
+  const week=Date.now()-7*864e5;
+  $("kpis").replaceChildren();
+  [["Tracked GW",sum("mw")],["Tracked GWh",sum("mwh")],["Projects",list.length],["New this week",list.filter(p=>Date.parse(p.date_added)>week).length]].forEach(([l,v])=>{const c=el("div","",$("kpis"));c.className="kpi";el("b",v,c);el("span",l,c)});
+  $("rows").replaceChildren();
+  if(!list.length)el("td",all.length?"No projects match these filters.":"No data yet. Run the workflow from the Actions tab.",el("tr","",$("rows"))).colSpan=5;
+  [...list].reverse().forEach(p=>{
+    const r=el("tr","",$("rows"));
+    const b=el("button",p.project_name||p.headline,el("td","",r));b.onclick=()=>open_(p);
+    el("td",p.country,r);el("td",`${p.mw??"?"} / ${p.mwh??"?"}`,r);
+    const d=el("td","",r);if(p.duration_hrs){const s=el("span","",d);s.className="bar";s.style.width=Math.min(p.duration_hrs,10)*12+"px";d.append(p.duration_hrs+" h")}
+    el("td",p.status,r);
+  });
+}
+function open_(p){
+  current=p;$("spec").replaceChildren();el("h3",p.project_name||p.headline,$("spec"));
+  for(const [k,v] of Object.entries(p))if(v!=null&&k!=="source_url")el("div",k.replaceAll("_"," ")+": "+v,$("spec"));
+  if(/^https?:/.test(p.source_url)){const a=el("a","Read the source",$("spec"));a.href=p.source_url;a.target="_blank";a.rel="noopener"}
+  $("d").showModal();
+}
+$("copy").onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(current,null,2));$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy sizing spec",1500)};
+fetch("data/projects.json",{cache:"no-store"}).then(r=>r.json()).then(data=>{
+  all=data;
+  for(const [k,[label,f]] of Object.entries(F)){const s=el("select","",$("filters"));s.id=k;s.setAttribute("aria-label",label);el("option",label+": all",s).value="";[...new Set(all.map(f))].sort().forEach(v=>el("option",v,s));s.onchange=draw}
+  draw();
+}).catch(()=>el("p","Could not load the data. Open this page through GitHub Pages or a local web server.",document.body));
+</script></body></html>
