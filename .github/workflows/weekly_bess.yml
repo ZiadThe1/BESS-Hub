@@ -1,6 +1,6 @@
-name: Weekly BESS scan
+name: Daily BESS scan
 on:
-  schedule: [{cron: "0 9 * * 1"}]
+  schedule: [{cron: "0 6 * * *"}]
   workflow_dispatch:
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: {group: bess-scan}
@@ -15,11 +15,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python src/main.py
         env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+      - run: python src/radar.py
       - run: |
           git config user.name "bess-bot"
           git config user.email "actions@users.noreply.github.com"
           git add docs
-          git diff --cached --quiet || git commit -m "Weekly BESS scan"
+          git diff --cached --quiet || git commit -m "Daily BESS scan"
           git push
       - uses: actions/upload-pages-artifact@v3
         with: {path: docs}

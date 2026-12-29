@@ -1,0 +1,47 @@
+[
+ {
+  "country": "Italy",
+  "checked": "2026-12-29",
+  "procurement": "MACSE: Terna 15-year contracts. Second auction (24 Nov 2026) awarded about 16 GWh for 2029 at an average EUR 11,382/MWh-year, 12% below the first. About 43 GWh was bid. Enel Produzione took about 46%. A capacity market also exists.",
+  "revenue": "MACSE, capacity market, bilateral tolling (e.g. Zelestra with Statkraft) and merchant.",
+  "operation": "MACSE assets must offer nearly all their capacity, leaving little merchant room.",
+  "ancillary": "To verify: check Terna's TIDE dispatch rules for battery eligibility and payment.",
+  "watch": "Capacity market auction for 2028 delivery and its battery derating factors.",
+  "services": "Consulting: merchant and tolling revenue cases for projects that missed MACSE. Software: bid and dispatch optimisation.",
+  "sources": [
+   "https://www.energy-storage.news/italys-second-macse-auction-clears-12-lower-than-first-enel-bw-ess-a2a-and-field-among-winners/",
+   "http://www.pv-magazine.com/2026/11/25/italy-awards-16-gwh-of-battery-storage-in-second-auction/",
+   "https://voiceofrenewables.com/italy-macse-battery-storage-auction-results-2029/"
+  ]
+ },
+ {
+  "country": "Germany",
+  "checked": "2026-12-29",
+  "procurement": "Mainly market-driven. TSO grid capacity is allocated in cycles against readiness criteria.",
+  "revenue": "Wholesale arbitrage, FCR and aFRR reserves, tolling and swaps.",
+  "operation": "Grid fees: draft rules (AgNes) keep the 20-year exemption for projects with FID before the final determination and commissioning by 4 August 2029. Others move to the new regime from 2029. Final text was expected around end 2026: check it.",
+  "ancillary": "Batteries can provide FCR (primary) and aFRR (secondary) reserve.",
+  "watch": "Final AgNes determination; inertia market; capacity mechanism.",
+  "services": "Consulting: FID timing, grid-fee and connection due diligence. Software: multi-market revenue stacking.",
+  "sources": [
+   "https://www.lexology.com/library/detail.aspx?g=a0f72570-3a05-4ac7-94bf-5afe10ef46bf",
+   "https://www.hsfkramer.com/notes/energy/2026-posts/german-grid-fee-reform-for-bess-bnetza-preserves-grand-fathering-protection-and-unveils-future-framework",
+   "https://www.rabobank.com/knowledge/d011485293-backup-power-for-europe-part-5-revenue-potential-in-the-german-bess-market"
+  ]
+ },
+ {
+  "country": "Brazil",
+  "checked": "2026-12-29",
+  "procurement": "LRCAP storage auctions, 2 and 4 Dec 2026: about 3 GW in 93 projects. First round had a local-content rule. Results were provisional pending ANEEL qualification.",
+  "revenue": "Fixed capacity revenue for 15 years, averaging BRL 817,000/MW-year (local content) and BRL 738,000 (open). Revenue outside the contract is banned.",
+  "operation": "Four-hour storage. Availability contract.",
+  "ancillary": "No extra revenue for auctioned assets under the current contract.",
+  "watch": "Who pays the capacity charge (ANEEL consultation 37/2026, Bill PL 3,716/2026).",
+  "services": "Consulting: qualification, local content and availability compliance. Software: availability and degradation management.",
+  "sources": [
+   "https://www.ess-news.com/2026/12/03/brazils-first-battery-capacity-auction-awards-2-17-gw-at-53-58-discount/",
+   "http://www.pv-magazine.com/2026/12/07/brazils-storage-auctions-secure-3-gw-of-capacity-confirm-competitiveness-of-local-content/",
+   "https://www.greener.com.br/en/insights/armazenamento-precisa-de-mercado-para-ir-alem-do-contrato-de-potencia"
+  ]
+ }
+]

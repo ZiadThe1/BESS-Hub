@@ -1,56 +1,104 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>BESS Market Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BESS Market Hub</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b2545">
 <style>
 :root{--bg:#f3f7f8;--card:#fff;--ink:#0b2545;--mute:#56707f;--line:#cfdde2;--teal:#0f7c80}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#081a2e;--card:#0e2742;--ink:#e6f1f4;--mute:#93adbb;--line:#1f4060;--teal:#3fc1c0}}
-body{margin:0 auto;max-width:1100px;padding:20px;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
-h1{font-stretch:condensed;margin:0 0 4px}a{color:var(--teal)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.kpi{flex:1;min-width:140px;border-top:4px solid var(--teal);background:var(--card);padding:10px}.kpi b{display:block;font-size:28px}
-select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:7px}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
-/* duration drawn as a battery: each cell is one hour */
-.bar{display:inline-block;height:12px;background:repeating-linear-gradient(90deg,var(--teal) 0 10px,transparent 10px 12px);margin-right:6px}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);max-width:520px;width:90%}
+body{margin:0 auto;max-width:900px;padding:env(safe-area-inset-top) 14px 90px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+a{color:var(--teal)}input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.row>input{flex:1;min-width:160px}
+.item{background:var(--card);border-left:4px solid var(--teal);padding:10px;margin:8px 0;cursor:pointer}.item small{display:block;color:var(--mute)}
+.bar{display:inline-block;height:10px;margin-right:6px;background:repeating-linear-gradient(90deg,var(--teal) 0 9px,transparent 9px 11px)}
+.chart div{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;margin:5px 0}.chart i{display:block;height:14px;background:var(--teal)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;padding:14px 4px}nav button[aria-current]{color:var(--teal);font-weight:700;box-shadow:inset 0 3px var(--teal)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);width:min(520px,92%)}textarea{width:100%;box-sizing:border-box}
 </style></head><body>
-<h1>BESS Market Hub</h1>
-<div>AI-extracted from news. Verify against the source before use. <a href="files/BESS_Tracker.xlsx">Download Excel</a> or <a href="files/BESS_Brief_latest.docx">latest Word brief</a>.</div>
-<div class="row" id="kpis"></div><div class="row" id="filters"></div>
-<div class="wrap"><table><thead><tr><th>Project</th><th>Country</th><th>MW / MWh</th><th>Duration</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
-<dialog id="d"><div id="spec"></div><div class="row"><button id="copy">Copy sizing spec</button><form method="dialog"><button>Close</button></form></div></dialog>
+<h2>BESS Market Hub</h2><main id="view"></main>
+<dialog id="d"></dialog><nav id="nav"></nav>
 <script>
 const $=id=>document.getElementById(id);
-const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text??"";parent&&parent.append(e);return e};
-const band=h=>h==null?"Unknown":h<3?"Up to 3 h":h<6?"3 to 6 h":"6 h and longer";
-let all=[],current;
-const F={region:["Region",p=>p.region],duration:["Duration",p=>band(p.duration_hrs)],revenue:["Revenue model",p=>p.revenue_model||"Unknown"],status:["Status",p=>p.status||"Unknown"]};
+const el=(t,x,p,c)=>{const e=document.createElement(t);e.textContent=x??"";if(c)e.className=c;p&&p.append(e);return e};
+const link=(x,u,p)=>{if(/^https?:/.test(u)){const a=el("a",x,p);a.href=u;a.target="_blank";a.rel="noopener"}};
+let data=[],news=[],markets=[],tab="Deals",q="",region="",country="";
+const title=p=>p.project_name||p.headline;
+function card(p,parent){
+  const c=el("div","",parent,"item");c.tabIndex=0;el("b",title(p),c);
+  el("small",[p.country,p.developer,p.status,p.mw&&p.mw+" MW",p.mwh&&p.mwh+" MWh"].filter(Boolean).join(", "),c);
+  if(p.duration_hrs){const s=el("span","",c,"bar");s.style.width=Math.min(p.duration_hrs,10)*11+"px";el("span",p.duration_hrs+" h",c)}
+  c.onclick=()=>detail(p);c.onkeydown=e=>e.key==="Enter"&&detail(p);
+}
+const match=p=>(!region||p.region===region)&&JSON.stringify(p).toLowerCase().includes(q.toLowerCase());
+function file(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
+function csv(list){
+  const cols=["date_added","region","country","developer","project_name","mw","mwh","duration_hrs","status","revenue_model","source_url","offtaker"];
+  const cell=v=>{let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+  file("bess.csv","\ufeff"+[cols.join(","),...list.map(p=>{const r={...p};return cols.map(c=>cell(r[c])).join(",")})].join("\n"));
+}
+const views={
+  Deals(v){
+    const bar=el("div","",v,"row"),s=el("input","",bar);s.placeholder="Search developer, country, project";s.value=q;
+    const r=el("select","",bar);el("option","All regions",r).value="";[...new Set(data.map(p=>p.region))].sort().forEach(x=>el("option",x,r));r.value=region;
+    const list=el("div","",v),fill=()=>{list.replaceChildren();const m=data.filter(match).reverse();m.forEach(p=>card(p,list));if(!m.length)el("p","No projects found.",list)};
+    s.oninput=()=>{q=s.value;fill()};r.onchange=()=>{region=r.value;fill()};
+    el("button","Export CSV",bar).onclick=()=>csv(data.filter(match));fill();
+  },
+  Companies(v){
+    const g={};data.forEach(p=>{if(p.developer)(g[p.developer]??=[]).push(p)});
+    const sum=(l,k)=>l.reduce((t,p)=>t+(p[k]||0),0)/1000;
+    const links=el("div","",v,"row");[["Excel tracker","files/BESS_Tracker.xlsx"],["Word brief","files/BESS_Brief_latest.docx"]].forEach(([t,h])=>{el("a","Download "+t,links).href=h});
+    el("p","As reported in the news. Sizes that were not reported are not counted.",v);
+    Object.entries(g).sort((x,y)=>sum(y[1],"mwh")-sum(x[1],"mwh")).forEach(([name,l])=>{
+      const c=el("details","",v,"item");
+      el("summary",`${name} (${[...new Set(l.map(p=>p.battery_supplier).filter(Boolean))].join(", ")||"supplier not reported"}): ${l.length} deals, ${sum(l,"mw").toFixed(2)} GW, ${sum(l,"mwh").toFixed(2)} GWh`,c);l.forEach(p=>card(p,c))});
+  },
+  Markets(v){
+    const names=[...new Set([...markets.map(m=>m.country),...data.map(p=>p.country).filter(Boolean)])].sort();
+    if(!country)country=markets[0]?.country||names[0]||"";
+    const s=el("select","",v);names.forEach(n=>el("option",n,s));s.value=country;s.onchange=()=>{country=s.value;draw()};
+    const m=markets.find(x=>x.country===country),deals=data.filter(p=>p.country===country);
+    if(m){FIELDS.forEach(([k,l])=>{el("h3",l,v);el("p",m[k],v)});el("h3","Sources (checked "+m.checked+")",v);m.sources.forEach(u=>link(new URL(u).hostname,u,el("div","",v)))}
+    else el("p","No researched profile for this country yet. Only its deals are shown.",v);
+    el("button","Download article draft",el("div","",v,"row")).onclick=()=>article(country,m,deals);
+    el("h3","Deals ("+deals.length+")",v);deals.forEach(p=>card(p,v));
+  },
+  Auctions(v){
+    const g={};data.forEach(p=>{if(p.auction_name)(g[p.auction_name]??=[]).push(p)});
+    el("p","Winners and prices as reported. Losing bidders are rarely published.",v);
+    if(!Object.keys(g).length)el("p","No auctions captured yet.",v);
+    Object.entries(g).sort().forEach(([name,l])=>{
+      const c=el("details","",v,"item");el("summary",`${name} (${l.length} entries)`,c);
+      const who=k=>[...new Set(l.map(p=>p[k]).filter(Boolean))].join("; ")||"not reported";
+      [["Companies","developer"],["Winning price","award_price"],["Battery supplier","battery_supplier"],["Integrator","integrator"]].forEach(([label,k])=>el("div",label+": "+who(k),c));
+      l.forEach(p=>card(p,c))});
+  },
+  Radar(v){
+    if(!news.length)el("p","No headlines yet. Run src/radar.py.",v);
+    [...new Set(news.map(n=>n.topic))].forEach(t=>{el("h3",t,v);news.filter(n=>n.topic===t).forEach(n=>{const c=el("div","",v,"item");link(n.title,n.url,c);el("small",n.date,c)})});
+  }
+};
+const FIELDS=[["procurement","Procurement and auctions"],["revenue","Revenue models"],["operation","Rules and operation"],["ancillary","Ancillary services"],["watch","What to watch"],["services","Service ideas (suggestions, not sourced facts)"]];
+function article(name,m,deals){
+  const t=["# "+name+" battery storage market",""];
+  if(m)FIELDS.slice(0,5).forEach(([k,l])=>t.push("## "+l,m[k],""));
+  t.push("## Deals in the tracker");
+  deals.forEach(p=>t.push(`- ${title(p)}: ${p.mw??"?"} MW / ${p.mwh??"?"} MWh, ${p.status||"status not reported"} (${p.source_url})`));
+  if(m)t.push("","## Sources (checked "+m.checked+")",...m.sources.map(u=>"- "+u));
+  file(name+"-bess.md",t.join("\n"));
+}
+function detail(p){
+  const d=$("d");d.replaceChildren();el("h3",title(p),d);
+  for(const [k,v] of Object.entries(p))if(v!=null&&!["source_url","headline","article_id"].includes(k))el("div",k.replaceAll("_"," ")+": "+v,d);
+  link("Read the source",p.source_url,d);
+  const b=el("div","",d,"row");
+  el("button","Copy sizing spec",b).onclick=e=>navigator.clipboard.writeText(JSON.stringify(p,null,2)).then(()=>e.target.textContent="Copied");
+  el("button","Close",b).onclick=()=>{d.close();draw()};d.showModal();
+}
 function draw(){
-  const list=all.filter(p=>Object.entries(F).every(([k,[,f]])=>!$(k).value||f(p)===$(k).value));
-  const sum=k=>(list.reduce((a,p)=>a+(p[k]||0),0)/1000).toFixed(1);
-  const week=Date.now()-7*864e5;
-  $("kpis").replaceChildren();
-  [["Tracked GW",sum("mw")],["Tracked GWh",sum("mwh")],["Projects",list.length],["New this week",list.filter(p=>Date.parse(p.date_added)>week).length]].forEach(([l,v])=>{const c=el("div","",$("kpis"));c.className="kpi";el("b",v,c);el("span",l,c)});
-  $("rows").replaceChildren();
-  if(!list.length)el("td",all.length?"No projects match these filters.":"No data yet. Run the workflow from the Actions tab.",el("tr","",$("rows"))).colSpan=5;
-  [...list].reverse().forEach(p=>{
-    const r=el("tr","",$("rows"));
-    const b=el("button",p.project_name||p.headline,el("td","",r));b.onclick=()=>open_(p);
-    el("td",p.country,r);el("td",`${p.mw??"?"} / ${p.mwh??"?"}`,r);
-    const d=el("td","",r);if(p.duration_hrs){const s=el("span","",d);s.className="bar";s.style.width=Math.min(p.duration_hrs,10)*12+"px";d.append(p.duration_hrs+" h")}
-    el("td",p.status,r);
-  });
+  $("view").replaceChildren();views[tab]($("view"));$("nav").replaceChildren();
+  Object.keys(views).forEach(k=>{const b=el("button",k,$("nav"));if(k===tab)b.setAttribute("aria-current","page");b.onclick=()=>{tab=k;draw()}});
 }
-function open_(p){
-  current=p;$("spec").replaceChildren();el("h3",p.project_name||p.headline,$("spec"));
-  for(const [k,v] of Object.entries(p))if(v!=null&&k!=="source_url")el("div",k.replaceAll("_"," ")+": "+v,$("spec"));
-  if(/^https?:/.test(p.source_url)){const a=el("a","Read the source",$("spec"));a.href=p.source_url;a.target="_blank";a.rel="noopener"}
-  $("d").showModal();
-}
-$("copy").onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(current,null,2));$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy sizing spec",1500)};
-fetch("data/projects.json",{cache:"no-store"}).then(r=>r.json()).then(data=>{
-  all=data;
-  for(const [k,[label,f]] of Object.entries(F)){const s=el("select","",$("filters"));s.id=k;s.setAttribute("aria-label",label);el("option",label+": all",s).value="";[...new Set(all.map(f))].sort().forEach(v=>el("option",v,s));s.onchange=draw}
-  draw();
-}).catch(()=>el("p","Could not load the data. Open this page through GitHub Pages or a local web server.",document.body));
+const get=u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]);
+Promise.all([get("data/projects.json"),get("data/news.json"),get("markets.json")]).then(([a,b,c])=>{data=a;news=b;markets=c;draw()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
