@@ -5,7 +5,7 @@
 4. Settings > Pages > Source: **GitHub Actions**.
 5. Actions > Weekly BESS scan > Run workflow.
 
-Your dashboard: https://YOUR-USERNAME.github.io/REPO-NAME/
+Your dashboard: https://ZiadThe1.github.io/BESS-Hub/
 
 Local test: `pip install -r requirements.txt`, set GEMINI_API_KEY, `python src/main.py`,
 then `python -m http.server -d docs`.
