@@ -1,4 +1,4 @@
-"""Load the last 6 months. Safe to re-run: it continues where it stopped."""
+"""Load the last 3 years, newest first. Safe to re-run: it continues where it stopped."""
 import re, sys, time, datetime as dt
 import feedparser
 from collect import REGIONS, QUERIES, google_news
@@ -6,7 +6,7 @@ from extract import extract
 from main import load, save, excel
 from dedupe import merge
 
-def history(months=6):
+def history(months=36):
     end, items, titles = dt.date.today(), [], set()
     for _ in range(months):
         start = end - dt.timedelta(days=30)
@@ -28,7 +28,11 @@ from urllib.parse import quote_plus as quote
 
 def main(max_batches=8, size=60):
     seen = set(load("seen.json"))
-    todo = [i for i in history() if i["title"] not in seen]
+    backlog = load("backlog.json")
+    if not backlog:  # built once, then worked through over many runs
+        backlog = history()
+        save("backlog.json", backlog)
+    todo = [i for i in backlog if i["title"] not in seen]
     print(f"{len(todo)} articles left to read")
     for n in range(min(max_batches, -(-len(todo) // size))):
         batch = todo[n * size:(n + 1) * size]

@@ -20,6 +20,12 @@ jobs:
       - run: python src/deep.py 2
         if: github.event_name != 'push'
         env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+      - run: python src/backfill.py 3
+        if: github.event_name != 'push'
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+      - run: python src/enrich.py
+        if: github.event_name != 'push'
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
       - run: python src/radar.py
         if: github.event_name != 'push'
       - if: github.event_name != 'push'

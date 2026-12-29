@@ -33,6 +33,8 @@ views.Analysis=v=>{
   function donut(head,f){
     const rows=top(f,l=>l.length,8);if(rows.length)chart(head,{type:"doughnut",data:{labels:rows.map(r=>r[0]),datasets:[{data:rows.map(r=>r[1]),backgroundColor:COLORS}]},options:{plugins:{legend:{position:"right"}}}},220);
   }
+  const years=group(list,p=>p.announced?.slice(0,4)).sort();
+  if(years.length)chart("Announced MWh by year",{type:"bar",data:{labels:years.map(y=>y[0]),datasets:[{data:years.map(y=>mwh(y[1])),backgroundColor:COLORS[3]}]},options:{plugins:{legend:{display:false}}}},220);
   const months=group(list,p=>p.announced?.slice(0,7)).sort();let run=0;
   if(months.length)chart("Announced MWh per month and running total",{data:{labels:months.map(m=>m[0]),datasets:[
     {type:"line",label:"Running total",data:months.map(m=>run+=mwh(m[1])),borderColor:COLORS[2],yAxisID:"y1"},
