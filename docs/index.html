@@ -13,9 +13,14 @@ a{color:var(--teal)}input,select,button,textarea{font:inherit;color:var(--ink);b
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;padding:14px 4px}nav button[aria-current]{color:var(--teal);font-weight:700;box-shadow:inset 0 3px var(--teal)}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);width:min(520px,92%)}textarea{width:100%;box-sizing:border-box}
+header{background:linear-gradient(120deg,#0b2545,#0f7c80);color:#fff;border-radius:0 0 16px 16px;margin:0 -14px 12px;padding:16px}header h2{margin:0}
+.item{border-radius:10px;box-shadow:0 1px 4px #0002}.item:hover{outline:2px solid var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpis div{background:var(--card);border-radius:10px;padding:10px}.kpis b{display:block;font-size:24px}
+.chips button{border-radius:20px}.chips button[aria-pressed=true]{background:var(--teal);color:#fff}
+footer{text-align:center;color:var(--mute);margin-top:32px}
 </style></head><body>
-<h2>BESS Market Hub</h2><main id="view"></main>
-<footer style="text-align:center;color:var(--mute);margin-top:32px">Built by Ziad Abdelfattah</footer>
+<header><h2>BESS Market Hub</h2><div>Global storage deals and market rules</div></header><main id="view"></main>
+<footer>Built by Ziad Abdelfattah</footer>
 <dialog id="d"></dialog><nav id="nav"></nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -38,6 +43,8 @@ function csv(list){
 }
 const views={
   Deals(v){
+    const k=el("div","",v,"kpis"),done=data.filter(p=>p.type!=="Tender"),tot=x=>(done.reduce((t,p)=>t+(p[x]||0),0)/1000).toFixed(1);
+    [["Reported GW",tot("mw")],["Reported GWh",tot("mwh")],["Deals",done.length]].forEach(([l,n])=>{const c=el("div","",k);el("b",n,c);el("span",l,c)});
     const bar=el("div","",v,"row"),s=el("input","",bar);s.placeholder="Search developer, country, project";s.value=q;
     const r=el("select","",bar);el("option","All regions",r).value="";[...new Set(data.map(p=>p.region))].sort().forEach(x=>el("option",x,r));r.value=region;
     const list=el("div","",v),fill=()=>{list.replaceChildren();const m=data.filter(match).reverse();m.forEach(p=>card(p,list));if(!m.length)el("p","No projects found.",list)};
@@ -56,7 +63,8 @@ const views={
   Markets(v){
     const names=[...new Set([...markets.map(m=>m.country),...data.map(p=>p.country).filter(Boolean)])].sort();
     if(!country)country=markets[0]?.country||names[0]||"";
-    const s=el("select","",v);names.forEach(n=>el("option",n,s));s.value=country;s.onchange=()=>{country=s.value;draw()};
+    const chips=el("div","",v,"row chips");markets.forEach(x=>{const c=el("button",x.country,chips);c.setAttribute("aria-pressed",x.country===country);c.onclick=()=>{country=x.country;draw()}});
+    const s=el("select","",chips);el("option","Other countries",s).value="";names.filter(n=>!markets.some(x=>x.country===n)).forEach(n=>el("option",n,s));s.value=markets.some(x=>x.country===country)?"":country;s.onchange=()=>{if(s.value){country=s.value;draw()}};
     const m=markets.find(x=>x.country===country),deals=data.filter(p=>p.country===country);
     if(m){FIELDS.forEach(([k,l])=>{el("h3",l,v);el("p",m[k],v)});el("h3","Sources (checked "+m.checked+")",v);m.sources.forEach(u=>link(new URL(u).hostname,u,el("div","",v)))}
     else el("p","No researched profile for this country yet. Only its deals are shown.",v);

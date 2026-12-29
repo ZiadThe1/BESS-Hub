@@ -2,6 +2,7 @@ name: Daily BESS scan
 on:
   schedule: [{cron: "0 6 * * *"}]
   workflow_dispatch:
+  push: {branches: [main]}
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: {group: bess-scan}
 jobs:
@@ -14,9 +15,12 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -r requirements.txt
       - run: python src/main.py
+        if: github.event_name != 'push'
         env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
       - run: python src/radar.py
-      - run: |
+        if: github.event_name != 'push'
+      - if: github.event_name != 'push'
+        run: |
           git config user.name "bess-bot"
           git config user.email "actions@users.noreply.github.com"
           git add docs

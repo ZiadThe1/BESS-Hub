@@ -43,5 +43,65 @@
    "http://www.pv-magazine.com/2026/12/07/brazils-storage-auctions-secure-3-gw-of-capacity-confirm-competitiveness-of-local-content/",
    "https://www.greener.com.br/en/insights/armazenamento-precisa-de-mercado-para-ir-alem-do-contrato-de-potencia"
   ]
+ },
+ {
+  "country": "United Kingdom",
+  "checked": "2026-12-29",
+  "procurement": "Great Britain: mainly market-driven, plus a Capacity Market. Long-duration storage has a cap and floor scheme: Ofgem approved 16 projects (7,645 MW) on 4 Dec 2026, on 25-year terms.",
+  "revenue": "Merchant stacking, Capacity Market, tolls and revenue floors. Modo Energy's merchant index ranged from GBP 41,000 to 99,000 per MW-year in Jan-Sep 2026.",
+  "operation": "Projects trade in wholesale markets and the Balancing Mechanism. Grid connection queue reform affects timing.",
+  "ancillary": "Frequency response and Balancing Mechanism. Frequency response is a much smaller share of revenue than in 2020-2022.",
+  "watch": "Effect of long-duration floors on price spreads for 2 h and 4 h batteries.",
+  "services": "Consulting: toll versus floor versus merchant comparison. Software: revenue stacking and benchmarking.",
+  "sources": [
+   "https://energystorageworldforum.substack.com/p/how-long-will-todays-price-spikes",
+   "https://a115.co.uk/battery-storage-revenues/",
+   "https://therewnewableguru.substack.com/p/britains-battery-winter"
+  ]
+ },
+ {
+  "country": "Australia",
+  "checked": "2026-12-29",
+  "procurement": "Capacity Investment Scheme (CIS) tenders, plus NSW LTESA tenders. CIS Tender 9 (2 Dec 2026) included more than 1.6 GW / 6.5 GWh of storage.",
+  "revenue": "Energy arbitrage, FCAS and government underwriting contracts (CIS, LTESA).",
+  "operation": "National Electricity Market with 5-minute settlement.",
+  "ancillary": "FCAS markets, now saturated: NEMPulse estimates FCAS at about 3% of 2026 fleet market revenue against 96% for arbitrage.",
+  "watch": "Next CIS tender results and falling revenue per MW.",
+  "services": "Consulting: CIS bid support. Software: arbitrage forecasting and dispatch.",
+  "sources": [
+   "https://www.dcceew.gov.au/energy/renewable/capacity-investment-scheme/closed-cis-tenders",
+   "https://www.ess-news.com/2026/12/02/australia-awards-6-5-gwh-of-storage-in-cis-tender/",
+   "https://nempulse.com.au/insights/nem-battery-fleet-wrap-y2026"
+  ]
+ },
+ {
+  "country": "Saudi Arabia",
+  "checked": "2026-12-29",
+  "procurement": "SPPC tenders, build-own-operate. Group 1: 2 GW / 8 GWh signed Aug 2026. Group 2: 3 GW / 12 GWh with 27 prequalified bidders.",
+  "revenue": "Storage services agreements with SPPC (15 years in Group 1). Payment is for availability, not energy sales.",
+  "operation": "Standalone four-hour sites of 500 MW / 2,000 MWh. Gotion supplies the ACWA-led consortium's 6 GWh.",
+  "ancillary": "To verify: grid code and ancillary requirements in the tender documents.",
+  "watch": "Group 2 awards.",
+  "services": "Consulting: bid sizing, degradation and augmentation plans. Software: availability monitoring.",
+  "sources": [
+   "https://taiyangnews.info/storage/saudi-arabia-awards-8-gwh-battery-storage-projects",
+   "https://www.energy-storage.news/gotion-to-supply-6gwh-of-battery-storage-for-saudi-arabias-first-utility-scale-bess-tender/",
+   "https://terrawatt.news/13-saudi-bess-tender"
+  ]
+ },
+ {
+  "country": "Egypt",
+  "checked": "2026-12-29",
+  "procurement": "Agreements with the state transmission company EETC. The ministry's 2026-2029 strategy envisages 14.32 GWh; 1.1 GWh was operating in Dec 2026.",
+  "revenue": "20-year capacity purchase agreements (standalone) and solar-plus-storage PPAs. AMEA Power's 750 MW / 1,500 MWh standalone pair is due May 2027.",
+  "operation": "Standalone batteries store surplus renewable power and release it at the evening peak.",
+  "ancillary": "To verify: no separate ancillary market was found in the sources.",
+  "watch": "EETC payment performance, currency risk and local battery manufacturing.",
+  "services": "Consulting: capacity agreement bankability and sizing. Software: availability and performance reporting.",
+  "sources": [
+   "https://theenergyyear.com/news/amea-power-secures-326-million-for-egypts-first-standalone-battery-storage-projects/",
+   "https://tahanikarrar.substack.com/p/gulf-capital-is-moving-from-solar",
+   "https://enterpriseam.com/egypt/2026/12/16/egypts-first-standalone-batteries-get-usd-326-mn-from-ebrd-led-syndicate/"
+  ]
  }
 ]
