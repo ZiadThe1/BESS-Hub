@@ -8,6 +8,7 @@ MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 
 class Project(BaseModel):
     article_id: int
+    type: Optional[str]
     region: str
     country: Optional[str]
     developer: Optional[str]
@@ -36,6 +37,9 @@ award_price: the winning price with currency and unit, exactly as stated.
 revenue_model: from Tolling, MACSE, Capacity Market, Grant, Merchant, Arbitrage, Ancillary services, PPA.
 status: one of Announced, Permitted, RTB, Financed, Construction, Operational, M&A.
 Skip market commentary that names no project.
+type: Tender if bids are only being invited, otherwise Project.
+mw and mwh: the battery only, never solar or wind capacity (ignore MWp and MWdc).
+One record per announcement: do not split a total into its sites.
 ITEMS:
 """
 

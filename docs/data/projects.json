@@ -1,6 +1,6 @@
 [
  {
-  "region": "EU/UK",
+  "region": "Europe",
   "country": "Italy",
   "developer": "Zelestra",
   "project_name": null,
@@ -8,15 +8,16 @@
   "mwh": 400.0,
   "duration_hrs": 4.0,
   "grid_zone": "Campania",
-  "revenue_model": "Tolling/MACSE",
+  "revenue_model": "Tolling",
   "status": null,
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNzBTMlpJVkJ6NmVST21GeUNoLXh1N05hOW5vUXM1dVNVVlhiVGV6bzNKemtvUnMycFFFOV80UExKRERJOEFCcnNIcl9POVM1eVNWLUY2cUZNMmw5b2lfZWpZeTVncHBmRFUyMkJlZmFVRmpwQTVoMFh5V2NLMnNnaXlWNXpQelRMbTJabFBDQUNZeTA0ZkdfOGRieVFFN0xmS2NWbHdxdV8?oc=5",
   "headline": "Edison and Zelestra sign a fifteen-year agreement for a 100 MW/400 MWh battery storage system in Campania - Renewable Energy Magazine",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
-  "region": "EU/UK",
+  "region": "Europe",
   "country": "Germany",
   "developer": "re.venture",
   "project_name": null,
@@ -29,26 +30,35 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNX1ZmWHA4Z0JEOWEwUklDNEdxMDdWenRUZ0kxc290Q0VMbVlpYUs1bG0zQWNqNWJ1OWtnRHdOaDl0aDBERXpzSno3NlhheXB3MjAwcFJtbXNoVTJrVnJZdkk4WkgyQWhnb0tkQ0Fmdl9wM3FnSnpIYnFpNzFRN3FvSS00Z3NUQkpqcWd2cmpOR1lhQjdTb1gtX0NMMmpLeUU?oc=5",
   "headline": "Developer re.venture sells 240-MWh BESS project in Germany - Renewables Now",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
-  "region": "EU/UK",
-  "country": null,
+  "region": "Europe",
+  "country": "Germany",
   "developer": "Zelestra",
   "project_name": "Thunder BESS",
   "mw": null,
-  "mwh": null,
+  "mwh": 412.5,
   "duration_hrs": null,
   "grid_zone": null,
-  "revenue_model": null,
+  "revenue_model": "Tolling",
   "status": null,
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeVF5QV80bk9Sd2E3Mm5yVk5ZYTNMSU5uQk1GT0kzdzJfc2Z3OThvaGdmeUhSSXVhWldIU0NPOTBadWVmbUt0Q2QxdFNKNUtpSzlMQUhrbXlReWxCTWh3cUYzamhEa3pkZ0VFWXpwbmFQZEgtNFRFMHVjQkhOSUE3RnhjNFdxTkk?oc=5",
   "headline": "Zelestra signs seven-year agreement with BKW for Thunder BESS - Yahoo Finance",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project",
+  "offtaker": "BKW",
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null
  },
  {
-  "region": "EU/UK",
+  "region": "Europe",
   "country": "Romania",
   "developer": "Scatec",
   "project_name": "Scatec Buciumi Battery Storage Project",
@@ -68,10 +78,11 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "South America",
+  "region": "Latin America",
   "country": "Chile",
   "developer": "FRV",
   "project_name": null,
@@ -91,10 +102,11 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "South America",
+  "region": "Latin America",
   "country": "Argentina",
   "developer": "Genneia",
   "project_name": "Tocota III BESS",
@@ -114,10 +126,11 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "South America",
+  "region": "Latin America",
   "country": "Dominican Republic",
   "developer": "AES and TotalEnergies",
   "project_name": null,
@@ -137,10 +150,11 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "US",
+  "region": "North America",
   "country": "United States",
   "developer": "Longroad Energy",
   "project_name": "Zeta",
@@ -160,10 +174,11 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "Australia",
+  "region": "Oceania",
   "country": "Australia",
   "developer": "EDP",
   "project_name": "Merino Solar Hybrid Project",
@@ -183,16 +198,17 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "Australia",
+  "region": "Oceania",
   "country": "Australia",
   "developer": "Octopus Australia",
   "project_name": "Blind Creek Solar Farm",
-  "mw": 300.0,
+  "mw": null,
   "mwh": 486.0,
-  "duration_hrs": 1.6,
+  "duration_hrs": null,
   "grid_zone": null,
   "revenue_model": null,
   "status": "Construction",
@@ -206,10 +222,11 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
+  "pcs_supplier": null,
+  "type": "Project"
  },
  {
-  "region": "EU/UK",
+  "region": "Europe",
   "country": "Germany",
   "developer": "EnBW",
   "project_name": "Neckarwestheim",
@@ -229,99 +246,8 @@
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
-  "pcs_supplier": null
- },
- {
-  "region": "Latin America",
-  "country": "Dominican Republic",
-  "developer": "AES Dominicana Renewable Energy",
-  "offtaker": null,
-  "project_name": "Bayasol",
-  "mw": 20.2,
-  "mwh": null,
-  "duration_hrs": 4.0,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Operational",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": "Fluence Energy",
   "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://www.ess-news.com/2026/12/28/aes-and-totalenergies-launch-552-4-mwh-battery-project-in-dominican-republic/",
-  "headline": "AES and TotalEnergies launch 552.4 MWh battery project in Dominican Republic",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "Latin America",
-  "country": "Dominican Republic",
-  "developer": "AES Dominicana Renewable Energy",
-  "offtaker": null,
-  "project_name": "Santanasol",
-  "mw": 27.0,
-  "mwh": null,
-  "duration_hrs": 4.0,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Operational",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": "Fluence Energy",
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://www.ess-news.com/2026/12/28/aes-and-totalenergies-launch-552-4-mwh-battery-project-in-dominican-republic/",
-  "headline": "AES and TotalEnergies launch 552.4 MWh battery project in Dominican Republic",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "Latin America",
-  "country": "Dominican Republic",
-  "developer": "AES Dominicana Renewable Energy",
-  "offtaker": null,
-  "project_name": "Mirasol",
-  "mw": 40.5,
-  "mwh": null,
-  "duration_hrs": 4.0,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Construction",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": "Fluence Energy",
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://www.ess-news.com/2026/12/28/aes-and-totalenergies-launch-552-4-mwh-battery-project-in-dominican-republic/",
-  "headline": "AES and TotalEnergies launch 552.4 MWh battery project in Dominican Republic",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "Latin America",
-  "country": "Dominican Republic",
-  "developer": "AES Dominicana Renewable Energy",
-  "offtaker": null,
-  "project_name": "Peravia Solar I",
-  "mw": 50.4,
-  "mwh": null,
-  "duration_hrs": 4.0,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Construction",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": "Fluence Energy",
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://www.ess-news.com/2026/12/28/aes-and-totalenergies-launch-552-4-mwh-battery-project-in-dominican-republic/",
-  "headline": "AES and TotalEnergies launch 552.4 MWh battery project in Dominican Republic",
-  "date_added": "2026-12-29"
+  "type": "Project"
  },
  {
   "region": "South Asia",
@@ -344,7 +270,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/23/indian-standalone-bess-projects-face-financial-viability-risks/",
   "headline": "Indian standalone BESS projects face financial viability risks",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "South Asia",
@@ -367,7 +294,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/23/indian-standalone-bess-projects-face-financial-viability-risks/",
   "headline": "Indian standalone BESS projects face financial viability risks",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "South Asia",
@@ -390,30 +318,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/23/indian-standalone-bess-projects-face-financial-viability-risks/",
   "headline": "Indian standalone BESS projects face financial viability risks",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "Europe",
-  "country": null,
-  "developer": "Scatec",
-  "offtaker": null,
-  "project_name": "Buciumi BESS Project",
-  "mw": null,
-  "mwh": null,
-  "duration_hrs": null,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Construction",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": null,
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNS1JxaTdJREhfNDVzbS1lb1piTnl4bTJvX2wtTmc4X3I2Qk90ZF9sOVNLVkVmUnB0aFZNbE1sd3VnU0ktSFRNaEN2YjFIa1VqV21UUDlESnVmWEYyVFF0TV9JZWpEbWU3TjRnMk5XS21FYzB0UHNHaEViZVc0cnU4RTdBNTh0MDliUlB6dldnUDl2X3lpaUt0T2pSRDU0NXJ3OE5LRDE2ME10eDR6dndIQ3BQUUhBemNEMkxqQ085dw?oc=5",
-  "headline": "Scatec Has Reached Financial Close and Starts Construction of Buciumi BESS Project - Energy Industry Review",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "Latin America",
@@ -436,7 +342,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOeWt1MHRia1J5UE1tTlFlelhYODllX2pKR080ZGlhb0VZZGJ6YWFvcURzZVgwWDJQSVJhVnJqY0luekhkcjB1UEllZ1dCOGxON2VzTkdJZXNIOFR1VjFTbVl5WDhwNkktakgxb1hLXzlrYVRIcWZ5eXgtWXRRWm43RkdtbXI1aWRqbXBiSnA0emJ3dW9UUm1WTV9rcEUtUnd0X2tZeWJaS1J5UW4xVTFGX0l0T3RESnI2V3dzdE00RGJzQng0b2V6blJITDdOTDdUbm91TlRSMVJ2aEs4b3diMk1XYmExOVAyRXdJaTIzalU?oc=5",
   "headline": "Hybrid Llanura Solar project wins unanimous approval, will deliver renewable energy day and night from Antofagasta - BNamericas",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "Latin America",
@@ -459,7 +366,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNamozZG1zNjQ5NlFUYW45OVFVbEJrRTEyT1JVSTVNSDdHbzlLTHVReFpWc3lDX2RTaEVFbkhpaEwwYjhjOHRCdm1JZ2lCeERBRWQ5RnZRLXZLVE0xVG9jMTFjX1FzV29Hd3JZeGYxZ2dRUEtSOV9KY3kzeUpOaktsd3NIOWFOU21ZTVhhalhtY1VlWHFza2NJaW5PT1BNbGFoYWNQVmJxV0o1bUgwQmZrY2NKcEJOWXBjTWJyZEJsdUJvd2pSSWRTYlE0Qk0tSVpBbWJNb1hJWWh0Z1d4ejkyRUR1Uk11WUMtMFhPUHlyNA?oc=5",
   "headline": "A Chinese battery giant is preparing its regional expansion after closing a 565 MWh project in Argentina. - Energía Estratégica",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "Europe",
@@ -482,30 +390,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKUEYyV2xRRXl1Z2Q4ZmNoM2xMNURBMEU4emZVdTNfSmZWM3AtODIxMlpyN185THNqRFJUVExIMEpkcWs3ZGdhTzdUZ1R0VFVtem12U21wREM3eHZwRUNWMGtWb2FtdlMxS05JcFRFbHlUWWpIdlE?oc=5",
   "headline": "ADS-TEC to Supply 10 MWh Battery in Bavaria - ESG News",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "Sub-Saharan Africa",
-  "country": null,
-  "developer": "Zelestra",
-  "offtaker": "BKW",
-  "project_name": null,
-  "mw": null,
-  "mwh": 412.5,
-  "duration_hrs": null,
-  "grid_zone": null,
-  "revenue_model": "Tolling",
-  "status": null,
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": null,
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1EVE4zTDkyc3hIUlgzazhTZXZEaXJOYmREQjFkV3J2VjlIc3JodlM3RzBWVjBxbDVQejZycFhhVVl5cDVzQmVjSXlrWGIxX0lRSDQ0TE1uU1U4b3E3UXV1RmpXWGhRODJINHJvTVFaRnFJVXM?oc=5",
-  "headline": "Zelestra, BKW Sign Seven-Year Toll for 412.5 MWh German Battery - ESG News",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "South Asia",
@@ -528,11 +414,12 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBSdDFGQ2RDOGtjbHB0ZFg2aU8yZXpDQy11SF9UNWd4aGw0a3hYY2hLMWk1Ql94WmJvWGtBdmQ4bWJpLW5HT3p5ZjJXdFQ5SU5sWGtZeERtV2R5QkpCMURhb1o1Wlp1NDFaelJN?oc=5",
   "headline": "ENGIE picked for 300MW of battery-backed renewables in India - Utilities Middle East",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "East and Southeast Asia",
-  "country": null,
+  "country": "Japan",
   "developer": "RSBM",
   "offtaker": null,
   "project_name": null,
@@ -551,53 +438,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZ1hRczNOMzRDVGNreml5S0dQdEk5dlpRcXpESmo1MXcxcU1TUVJ3Mk5MaVVZaElaYXZhNWZETmNxcmJGdjR3QnQ2bnQ1MnpwWkR4UmJsME1mSkNlcHFKYUoxd1RKUVVNNDFiWmJteWNmeUNxVnBZbnZKcDZsMjlFWUU3MVhIMHk0NWZCenRTOTBUNkp2cDVmaVhZYmUtNG03S09aTGN3?oc=5",
   "headline": "Three investors join RSBM in battery storage project in Ibaraki - Renewables Now",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "East and Southeast Asia",
-  "country": null,
-  "developer": "RSBM",
-  "offtaker": null,
-  "project_name": null,
-  "mw": null,
-  "mwh": null,
-  "duration_hrs": null,
-  "grid_zone": "Ibaraki",
-  "revenue_model": null,
-  "status": null,
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": null,
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUVduVnJMYWxDdHhxSnlZakRBY01WNFM1UDl1T01MdXFJekJ1d3NNLVFBUWl3a0ZKYVUzdU1jaWxxd0Y0dGlNeDlwdDFucXNpR3VuOUpVX1h1YnZha1QzNjFWcUE4QUZNTW4tWnpmcVlyUXZ0Q2tHV1NEbnVrTURvRHBXRllZT29vTXloeTc2RmtWRTNFdmtOR01yd3J1VGlQOXB5N0thb0dFZUhER0kySkI4OGI5Q1c1OU5BNQ?oc=5",
-  "headline": "Three investors join RSBM in battery storage project in Ibaraki - TradingView",
-  "date_added": "2026-12-29"
- },
- {
-  "region": "Oceania",
-  "country": null,
-  "developer": null,
-  "offtaker": null,
-  "project_name": "Merino Solar Hybrid Project",
-  "mw": 450.0,
-  "mwh": null,
-  "duration_hrs": null,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Construction",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": null,
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWmlBejJBVk0xdEF4WVQwVlptR2R6YUFka2M2S2xtMVZnNmVRQzctWDNhckxLRUtmT1NiVVBtRjdQakhEaTg1WXlPT3BBTnJfU295M0c4UWFHbEFEQWk0WnhIdzdjQjRnSEZBTTY1WmR2YkVIOHBlMTF6dGdwZVlpUEd4dXhOQkRRQURYVExYSEVtRVFLcUdlRTZhUE1qc2NjUUIyeTZUSFlqbDlJMVdkeE9TZVlPNnhySUF4T044RWtVRl95aG0wSGpTbm5UMDU1c2c?oc=5",
-  "headline": "Merino Solar Hybrid Project: $800M Construction Advances as 450MW BESS Project Secures Grid Approval - Construction Review",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "Europe",
@@ -620,7 +462,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVUQxSlZuck5ZUW5BdXE2YmtaZW9KSE1GRE9sRkhsLVRJZTc0dTB6QkdpLTk1YVE0WVJmczVPaVRiVzRZdnNHTTAyYmIxUXdLeHB0SVp5RUIxanVsRXRlNzVacHllYnM4cVNKNmpuZVQ0ZFVjZW9kdF9TNmsxVWlBWmdHRXRDaEV3R2pPaWUwQWlxOUNlbmpR?oc=5",
   "headline": "GreenGo secures 219.5 MW of storage with a total of 880 MWh across three BESS facilities in Calabria and Puglia - Renewable Energy Magazine",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "Europe",
@@ -643,7 +486,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMlN0ZVBDdFF1SzlWSzlvY0RwTWpLSUN1RWVwcnNpdGhtR0NoZVo5ZWdBSnZwZ3RoYzFKMWl4QmtrVnZrUXpwQjh0OWhnOEVVVlVvOHdlN0R0S1NTV3Z6cHloaUcwTmlQcFZ1N3lHWUM2YzN3MFo0bzVoZ2E4N1VuY3FxRWRyQl83MlJoSnhvQTlwMFRIdWJuSjh3MmdHRHN3TTk3VklQVQ?oc=5",
   "headline": "ERG wins Italian capacity market contracts for two BESS projects - Renewables Now",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "Europe",
@@ -666,7 +510,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaHF1VE82Qzk3RTE2dmIzcHNVQnl4NmF6TG5TZ0ZLeGZnZ0s1R1FULWFQMjVIbzRQX214UnZqWk1McGxlSy1zZnYtb3NyeV9EMXNMZUw1VGFRN0JNUmwyTVdxdGxYQ2ViUTBsdHI4V0tHZTB6REp1bXVzenIycVZfNEM1RjBWWUt5RDUtQ3NveHNtNkNGd0E?oc=5",
   "headline": "ContourGlobal secures four battery projects totaling 434 MW in Italy - energynews.pro",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "South Asia",
@@ -689,7 +534,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSDdUUUZuNVdpaDNITWFWOVFxM1V0Sjl3NjlxNmdKVk5EYVpQckRkTXBucGZSMTBHTVA1dVBmUFZzcWgwWFc5cnBTcDJGRVEwSzE0Y01lNFZ2N3doUjBSb1V3TUszejV6c1ByQmtWMkN3VHVlbXBPNGlLMU92WmFLSHBveUUxeVZYTVJrYXRUM2ZXdkJ1OGozWDB3VQ?oc=5",
   "headline": "Coal India Floats 80 MW/320 MWh BESS EPC Tender in Odisha - Energetica India Magazine",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Tender"
  },
  {
   "region": "South Asia",
@@ -712,11 +558,12 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZFZRZ25ueHdWWHU3UHJwMjBEeExHVkZjNE5Eb0NndmRYcXdRN1lHb0haUlVXc29xRnZKWjJNR1dYUkUtMHREN2dpZVVmYzJNQkFQbTY1V3VWUTFPRmVBLUhSdlFNZWx4ZVlrTzF4OVkxc3JHc1lXdzZpb2R1bzlHWmkxRlFMYkd3T3NBZGFORjk3OGhQTGptSkFUQzNxb2hHTEE?oc=5",
   "headline": "NLC India Floats EPC Tender for 265 MW/530 MWh BESS in Haryana - Energetica India Magazine",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Tender"
  },
  {
-  "region": "North America",
-  "country": null,
+  "region": "East and Southeast Asia",
+  "country": "Singapore",
   "developer": "PacificLight",
   "offtaker": null,
   "project_name": null,
@@ -735,7 +582,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9za2Nmc1pmLUo2enA2MkNrMDBwcEpIcUpWNm95dXNTN2pQcE9lV01GaEZSU3ZzU25oUlM4d1Q4d1Y4cDhMZzZRRHBUV0Z3VWR5SlpBcVhlcFgwT2czQ1o0dEdpY3lTM3pHdG84Qk5fdWs?oc=5",
   "headline": "PacificLight Picks Sungrow for 167 MWh Battery at Jurong Island Gas Plant - ESG News",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
   "region": "South Asia",
@@ -758,10 +606,11 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUHNRcHM0RGVzXzRCR1NYeFFpLUJibDB4QVZ6blBOVnVXbkx4T2t0eVhfVDVWdXJBNFZTNXVncXBaLThBWGVxdFhzRjBkREVlMzRiXzlxNlEtREJHX0EyY0VMZ0J0dVBMRUM0QWFRR0RuVjN4SzNINVgyemJXcnZOUnBHQnVwRGM3MEpXYzVTWHZuMHBzcEVMTVRFTTd5MzNUTTQ4MHhlQ0MxSnB4TU5XemgxUnFKTjJ2V0szTGlfOVp0YzFjQ1NfMEdKTnp6TmhnQ1R0bw?oc=5",
   "headline": "Pace Digitek Commissions 1.37 GWh of BESS Capacity in Maharashtra - Construction World",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  },
  {
-  "region": "East and Southeast Asia",
+  "region": "Unassigned",
   "country": null,
   "developer": null,
   "offtaker": null,
@@ -781,6 +630,7 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5rSzFIZVZLNVVlZVV6bEQ0R2xUeXR0a0JDTlpvUS1uTkFDYjc3U2NQRUZoQ2xmajJLeHVjMm5KejBmWENjOUNFLXB6U1d2c0VhYktUZFlKc0N1cXRwMTFtS1A3THE3Qm95NGxjWVpCWjYwTE5aOGc4VURxd0Zndw?oc=5",
   "headline": "148-MW hybrid energy project combines solar generation with 240-MWh battery storage - Interesting Engineering",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "type": "Project"
  }
 ]

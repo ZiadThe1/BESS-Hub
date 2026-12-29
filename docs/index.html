@@ -24,7 +24,7 @@ let data=[],news=[],markets=[],tab="Deals",q="",region="",country="";
 const title=p=>p.project_name||p.headline;
 function card(p,parent){
   const c=el("div","",parent,"item");c.tabIndex=0;el("b",title(p),c);
-  el("small",[p.country,p.developer,p.status,p.mw&&p.mw+" MW",p.mwh&&p.mwh+" MWh"].filter(Boolean).join(", "),c);
+  el("small",[p.type==="Tender"&&"OPEN TENDER",checked[p.source_url]&&"Checked",p.country,p.developer,p.status,p.mw&&p.mw+" MW",p.mwh&&p.mwh+" MWh"].filter(Boolean).join(", "),c);
   if(p.duration_hrs){const s=el("span","",c,"bar");s.style.width=Math.min(p.duration_hrs,10)*11+"px";el("span",p.duration_hrs+" h",c)}
   c.onclick=()=>detail(p);c.onkeydown=e=>e.key==="Enter"&&detail(p);
 }
@@ -44,7 +44,7 @@ const views={
     el("button","Export CSV",bar).onclick=()=>csv(data.filter(match));fill();
   },
   Companies(v){
-    const g={};data.forEach(p=>{if(p.developer)(g[p.developer]??=[]).push(p)});
+    const g={};data.forEach(p=>{if(p.developer&&p.type!=="Tender")(g[p.developer]??=[]).push(p)});
     const sum=(l,k)=>l.reduce((t,p)=>t+(p[k]||0),0)/1000;
     const links=el("div","",v,"row");[["Excel tracker","files/BESS_Tracker.xlsx"],["Word brief","files/BESS_Brief_latest.docx"]].forEach(([t,h])=>{el("a","Download "+t,links).href=h});
     el("p","As reported in the news. Sizes that were not reported are not counted.",v);
@@ -81,17 +81,20 @@ const FIELDS=[["procurement","Procurement and auctions"],["revenue","Revenue mod
 function article(name,m,deals){
   const t=["# "+name+" battery storage market",""];
   if(m)FIELDS.slice(0,5).forEach(([k,l])=>t.push("## "+l,m[k],""));
-  t.push("## Deals in the tracker");
+  const sure=deals.filter(p=>checked[p.source_url]);if(sure.length)deals=sure;
+  t.push(sure.length?"## Deals (checked only)":"## Deals (not yet checked)");
   deals.forEach(p=>t.push(`- ${title(p)}: ${p.mw??"?"} MW / ${p.mwh??"?"} MWh, ${p.status||"status not reported"} (${p.source_url})`));
   if(m)t.push("","## Sources (checked "+m.checked+")",...m.sources.map(u=>"- "+u));
   file(name+"-bess.md",t.join("\n"));
 }
+let checked={};try{checked=JSON.parse(localStorage.getItem("bess-checked"))||{}}catch{}
 function detail(p){
   const d=$("d");d.replaceChildren();el("h3",title(p),d);
   for(const [k,v] of Object.entries(p))if(v!=null&&!["source_url","headline","article_id"].includes(k))el("div",k.replaceAll("_"," ")+": "+v,d);
   link("Read the source",p.source_url,d);
   const b=el("div","",d,"row");
   el("button","Copy sizing spec",b).onclick=e=>navigator.clipboard.writeText(JSON.stringify(p,null,2)).then(()=>e.target.textContent="Copied");
+  el("button",checked[p.source_url]?"Unmark checked":"Mark as checked",b).onclick=()=>{checked[p.source_url]=!checked[p.source_url];try{localStorage.setItem("bess-checked",JSON.stringify(checked))}catch{}d.close();draw()};
   el("button","Close",b).onclick=()=>{d.close();draw()};d.showModal();
 }
 function draw(){
