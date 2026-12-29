@@ -33,8 +33,40 @@ FILLER = {"bess", "battery", "storage", "project", "solar", "hybrid", "farm"}
 def words(text):
     return set(re.findall(r"\w+", (text or "").lower()))
 
+ALIASES = {"usa": "United States", "us": "United States", "u.s.": "United States", "uk": "United Kingdom",
+           "great britain": "United Kingdom", "england": "United Kingdom", "scotland": "United Kingdom",
+           "uae": "United Arab Emirates", "ksa": "Saudi Arabia"}
+SUFFIX = r"[,\s]+(ltd|limited|gmbh|inc|llc|plc|s\.?p\.?a\.?|s\.?a\.?|ag|group|holdings?)\.?$"
+STATUS = [("m&a|acqui|sold", "M&A"), ("operat|commission", "Operational"), ("construct", "Construction"),
+          ("financ", "Financed"), ("rtb|ready", "RTB"), ("permit|approv", "Permitted"), ("announc|plan", "Announced")]
+REVENUE = [("macse", "MACSE"), ("toll", "Tolling"), ("capacity", "Capacity Market"), ("ppa", "PPA"),
+           ("ancillary", "Ancillary services"), ("arbitrage", "Arbitrage"), ("merchant", "Merchant"), ("grant", "Grant")]
+
+def canon(value, table):
+    return next((label for pattern, label in table if re.search(pattern, value or "", re.I)), None)
+
+def tidy(row):
+    for key, value in row.items():
+        if isinstance(value, str):
+            row[key] = " ".join(value.split()) or None
+            if (row[key] or "").lower() in {"unknown", "n/a", "null", "not reported", "none"}:
+                row[key] = None
+    country = row.get("country")
+    if country:
+        row["country"] = ALIASES.get(country.lower(), country)
+    if row.get("developer"):
+        row["developer"] = re.sub(SUFFIX, "", row["developer"], flags=re.I)
+    row["status"] = canon(row.get("status"), STATUS)
+    if row.get("revenue_model"):
+        row["revenue_model"] = canon(row["revenue_model"], REVENUE) or row["revenue_model"]
+    mw, mwh = row.get("mw"), row.get("mwh")
+    if mw and mwh:
+        hours = mwh / mw
+        row["duration_hrs"] = round(hours, 1) if 0.25 <= hours <= 12 else None
+    return row
+
 def fix(row):
-    row = dict(row)
+    row = tidy(dict(row))
     for text, change in FIXES.items():
         if text in row.get("headline", ""):
             row.update(change)
@@ -72,6 +104,10 @@ def merge(rows):
             match.update({k: v for k, v in row.items() if match.get(k) is None})
         else:
             out.append(row)
+    spelling = {}
+    for p in out:  # one spelling per developer
+        if p.get("developer"):
+            p["developer"] = spelling.setdefault(p["developer"].lower(), p["developer"])
     return out
 
 if __name__ == "__main__":

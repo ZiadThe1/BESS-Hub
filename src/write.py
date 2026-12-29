@@ -1,5 +1,5 @@
 """Draft a market article: python src/write.py "Saudi Arabia" """
-import json, sys, datetime as dt
+import json, os, sys, urllib.request, datetime as dt
 from pathlib import Path
 from docx import Document
 from google import genai
@@ -30,11 +30,9 @@ def gemini(model):
     return client.models.generate_content(model=model, contents=prompt).text
 
 def openrouter():
-    import os, urllib.request
     body = {"model": "openrouter/free", "messages": [{"role": "user", "content": prompt}]}
     request = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=json.dumps(body).encode(),
+        "https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
         headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"],
                  "Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=180) as reply:
@@ -49,6 +47,7 @@ for write in (lambda: gemini("gemini-3.8-flash"), lambda: gemini("gemini-3.5-fla
         print(f"WARNING: {err}")
 else:
     raise SystemExit("All providers failed. Try again later.")
+
 doc = Document()
 for line in text.replace("**", "").splitlines():
     if line.startswith("#"):
@@ -60,7 +59,7 @@ doc.add_heading("Sources", 1)
 for url in profile["sources"] + sorted({p["source_url"] for p in deals}):
     doc.add_paragraph(url, style="List Bullet")
 doc.add_paragraph("By Ziad Abdelfattah")
-folder = Path(r"D:\BESS Articles")
+folder = Path(r"D:\BESS Articles" if os.name == "nt" else "articles")
 folder.mkdir(parents=True, exist_ok=True)
 out = folder / f"{country} BESS article {dt.date.today()}.docx"
 doc.save(out)

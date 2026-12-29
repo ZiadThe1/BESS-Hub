@@ -2,16 +2,17 @@
  {
   "country": "Italy",
   "checked": "2026-12-29",
-  "procurement": "MACSE: Terna 15-year contracts. Second auction (24 Nov 2026) awarded about 16 GWh for 2029 at an average EUR 11,382/MWh-year, 12% below the first. About 43 GWh was bid. Enel Produzione took about 46%. A capacity market also exists.",
+  "procurement": "MACSE: Terna 15-year contracts. Second auction (24 Nov 2026) awarded about 16 GWh for 2029 at an average EUR 11,382/MWh-year, 12% below the first. About 43 GWh was bid. Enel Produzione took about 46%. A capacity market also exists. The capacity market auction for 2028 (21-22 Dec 2026) contracted 12 GW of batteries (4.5 GW de-rated).",
   "revenue": "MACSE, capacity market, bilateral tolling (e.g. Zelestra with Statkraft) and merchant.",
   "operation": "MACSE assets must offer nearly all their capacity, leaving little merchant room.",
   "ancillary": "To verify: check Terna's TIDE dispatch rules for battery eligibility and payment.",
-  "watch": "Capacity market auction for 2028 delivery and its battery derating factors.",
+  "watch": "Delivery of contracted projects, southern price pressure and alignment of capacity obligations with tolls.",
   "services": "Consulting: merchant and tolling revenue cases for projects that missed MACSE. Software: bid and dispatch optimisation.",
   "sources": [
    "https://www.energy-storage.news/italys-second-macse-auction-clears-12-lower-than-first-enel-bw-ess-a2a-and-field-among-winners/",
    "http://www.pv-magazine.com/2026/11/25/italy-awards-16-gwh-of-battery-storage-in-second-auction/",
-   "https://voiceofrenewables.com/italy-macse-battery-storage-auction-results-2029/"
+   "https://voiceofrenewables.com/italy-macse-battery-storage-auction-results-2029/",
+   "https://www.terna.it/it/media/comunicati-stampa/dettaglio/esiti-asta-2028-capacity-market"
   ]
  },
  {
