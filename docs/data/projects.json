@@ -140,22 +140,6 @@
   "pcs_supplier": null
  },
  {
-  "region": "South America",
-  "country": "Argentina",
-  "developer": "Genneia",
-  "project_name": null,
-  "mw": null,
-  "mwh": null,
-  "duration_hrs": null,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Permitted",
-  "modeling_constraints": null,
-  "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWDExbFR4czg1LXlVU3VIMmx2cjBhQmJ5bUR1OGlkZ290blNLNWZ4T29SZ0tWbGpzVmFVUEdBNmd6bm5zaEY5NmtGaW9NQjYwUVFkMmZ4VXVucXVMZmJRMUFzam5ORGNURWdocHFxSWVzRWtieFNkVUtudEZ0MGQtcUlEM0dyQzQ0YXhEWHJOVFVtbWF1bTVkcVNQUE1JQmNFTFZoUFVXSEozdXM?oc=5",
-  "headline": "Argentina's Genneia gets approval to add battery at 60-MW solar farm - Renewables Now",
-  "date_added": "2026-12-29"
- },
- {
   "region": "US",
   "country": "United States",
   "developer": "Longroad Energy",
@@ -774,6 +758,29 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUHNRcHM0RGVzXzRCR1NYeFFpLUJibDB4QVZ6blBOVnVXbkx4T2t0eVhfVDVWdXJBNFZTNXVncXBaLThBWGVxdFhzRjBkREVlMzRiXzlxNlEtREJHX0EyY0VMZ0J0dVBMRUM0QWFRR0RuVjN4SzNINVgyemJXcnZOUnBHQnVwRGM3MEpXYzVTWHZuMHBzcEVMTVRFTTd5MzNUTTQ4MHhlQ0MxSnB4TU5XemgxUnFKTjJ2V0szTGlfOVp0YzFjQ1NfMEdKTnp6TmhnQ1R0bw?oc=5",
   "headline": "Pace Digitek Commissions 1.37 GWh of BESS Capacity in Maharashtra - Construction World",
+  "date_added": "2026-12-29"
+ },
+ {
+  "region": "East and Southeast Asia",
+  "country": null,
+  "developer": null,
+  "offtaker": null,
+  "project_name": null,
+  "mw": null,
+  "mwh": 240.0,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5rSzFIZVZLNVVlZVV6bEQ0R2xUeXR0a0JDTlpvUS1uTkFDYjc3U2NQRUZoQ2xmajJLeHVjMm5KejBmWENjOUNFLXB6U1d2c0VhYktUZFlKc0N1cXRwMTFtS1A3THE3Qm95NGxjWVpCWjYwTE5aOGc4VURxd0Zndw?oc=5",
+  "headline": "148-MW hybrid energy project combines solar generation with 240-MWh battery storage - Interesting Engineering",
   "date_added": "2026-12-29"
  }
 ]
