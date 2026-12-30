@@ -86,3 +86,5 @@ views.Analysis=v=>{
   plot(v,"Germany battery connection requests, 2025 (GW)",bar(["Applications","Confirmed commitments"],[["GW",[720,78],"#5b6ee1"]]));
   el("p","Italy: 316.6 GW of connection requests at 30 June 2026, 4% with firm contracts, 74% in the south and islands. This covers more than batteries.",v);cite(v,"glint");
 };
+
+if(typeof document!=="undefined"&&document.createElement){const x=document.createElement("script");x.src="extras.js";document.body.append(x)}

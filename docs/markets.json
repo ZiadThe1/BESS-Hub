@@ -104,5 +104,77 @@
    "https://tahanikarrar.substack.com/p/gulf-capital-is-moving-from-solar",
    "https://enterpriseam.com/egypt/2026/12/16/egypts-first-standalone-batteries-get-usd-326-mn-from-ebrd-led-syndicate/"
   ]
+ },
+ {
+  "country": "India",
+  "checked": "2026-12-30",
+  "procurement": "Reverse auctions, with viability gap funding (VGF). A INR 14,500 crore VGF scheme approved in November 2026 carries domestic content conditions.",
+  "revenue": "Capacity-style monthly payments per MW. Most tenders restrict other revenue.",
+  "operation": "Standalone projects dominate. IEEFA finds nearly 80% of assessed projects face viability risks as tariffs fell over 60% in about two years.",
+  "ancillary": "Ancillary services have limited market access for batteries today.",
+  "watch": "Tender design, revenue stacking permissions and delivery of awarded projects.",
+  "services": "Consulting: bid viability and financing. Software: cycling and degradation management.",
+  "sources": [
+   "https://ieefa.org/resources/economics-indias-standalone-battery-storage-projects",
+   "https://ieefa.org/resources/indias-battery-storage-auctions-need-bids-can-deliver",
+   "https://www.businessworld.in/article/india-s-battery-storage-boom-in-2026-runs-into-execution-hurdles-637776"
+  ]
+ },
+ {
+  "country": "Chile",
+  "checked": "2026-12-30",
+  "procurement": "Mainly developer-led, with no central storage auction found in the sources.",
+  "revenue": "Energy arbitrage and capacity payments, which storage has been eligible for under 2024 rules.",
+  "operation": "Batteries shift surplus solar to the evening and are reducing curtailment.",
+  "ancillary": "To verify: ancillary service revenue.",
+  "watch": "Shrinking revenues as storage grows; rules on arbitrage payments.",
+  "services": "Consulting: revenue and cannibalisation studies. Software: dispatch optimisation.",
+  "sources": [
+   "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2901616-chile-energy-storage-soars-despite-profit-worries",
+   "https://www.energy-storage.news/bess-already-reducing-curtailment-in-chile-says-acera-in-construction-projects-to-triple-capacity/"
+  ]
+ },
+ {
+  "country": "Spain",
+  "checked": "2026-12-30",
+  "procurement": "Capacity market under Order TED/966/2026, in force since 18 Sep 2026, with contracts up to 15 years for new storage. First auction not yet called.",
+  "revenue": "Wholesale trading, secondary and tertiary reserve, tolls and future capacity payments. Arup estimates the capacity market at about 10% of income.",
+  "operation": "Only a small amount of storage is in service against a large permitted pipeline.",
+  "ancillary": "Secondary and tertiary reserve; secondary regulation can only absorb limited capacity.",
+  "watch": "First capacity auction, grid access and revenue cannibalisation.",
+  "services": "Consulting: capacity auction and hybridisation studies. Software: revenue stacking.",
+  "sources": [
+   "https://www.energy-storage.news/how-a-spanish-battery-makes-money-today-and-what-lenders-will-finance-tomorrow/",
+   "https://www.ess-news.com/2026/11/27/spains-capacity-market-alone-wont-make-batteries-bankable-arup-warns/",
+   "https://www.dlapiper.com/en/insights/publications/2026/09/espana-pone-en-marcha-su-nuevo-mercado-de-capacidad"
+  ]
+ },
+ {
+  "country": "ERCOT (Texas)",
+  "checked": "2026-12-30",
+  "procurement": "No capacity market: projects rely on the market and bilateral contracts.",
+  "revenue": "Energy arbitrage, ancillary services, scarcity pricing and some tolling.",
+  "operation": "Real-time co-optimisation went live in December 2025.",
+  "ancillary": "ECRS, RRS and Regulation. Saturated, with much lower revenue per MW.",
+  "watch": "Ancillary saturation and growth in large loads.",
+  "services": "Consulting: merchant and toll cases. Software: real-time bidding.",
+  "sources": [
+   "https://modoenergy.com/research/en/battery-storage-us-electricity-markets",
+   "https://www.pv-magazine.com/2026/01/22/grid-scale-battery-economics-diverge-in-texas-and-california/"
+  ]
+ },
+ {
+  "country": "CAISO (California)",
+  "checked": "2026-12-30",
+  "procurement": "Bilateral Resource Adequacy (RA) contracts.",
+  "revenue": "RA provides over half of revenue for most batteries (Modo Energy), plus energy arbitrage.",
+  "operation": "Slice-of-Day rules change how RA value is earned.",
+  "ancillary": "Saturated; most batteries have moved to energy arbitrage.",
+  "watch": "RA pricing and weak merchant revenue.",
+  "services": "Consulting: RA contracting. Software: day-ahead and real-time optimisation.",
+  "sources": [
+   "https://modoenergy.com/research/en/caiso-battery-storage-2026-things-to-watch",
+   "https://www.caiso.com/documents/2025-special-report-on-battery-storage-oct-28-2026.pdf"
+  ]
  }
 ]

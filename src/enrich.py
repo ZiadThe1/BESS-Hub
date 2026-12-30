@@ -93,3 +93,8 @@ def main(limit=10):
 if __name__ == "__main__":
     for _ in range(int(sys.argv[1]) if len(sys.argv) > 1 else 2):
         main()
+    try:
+        import extras
+        extras.main()
+    except Exception as err:
+        print(f"WARNING: extras failed: {err}")

@@ -14,6 +14,6 @@
   };
   pick.onchange=()=>{
     market=pick.value;data=everything.filter(test(market));
-    country=ZONES[market]?"United States":market==="All markets"?"":market;draw();
+    country=market==="All markets"?"":market;draw();
   };
 })();
