@@ -8,7 +8,7 @@
  },
  {
   "market": "Oman",
-  "event": "20MW CO2 Battery Storage Pilot Advisory Contracts",
+  "event": "20MW CO2 battery storage pilot advisory contracts bid deadline",
   "date": "2027-01-25",
   "type": "Bid deadline",
   "url": "https://www.utilities-me.com/news/nama-pwp-co2-storage-pilot-tenders"
@@ -22,21 +22,21 @@
  },
  {
   "market": "India",
-  "event": "Punjab State Power Corporation Solar Projects Tender 2",
+  "event": "Solar projects power procurement tender second deadline",
   "date": "2027-02-03",
   "type": "Bid deadline",
   "url": "https://www.mercomindia.com/daily-news-wrap-up-indias-top-battery-energy-storage-tenders-in-2026"
  },
  {
   "market": "India",
-  "event": "Punjab State Power Corporation Solar Projects Tender 1",
+  "event": "Solar projects power procurement tender first deadline",
   "date": "2027-02-04",
   "type": "Bid deadline",
   "url": "https://www.mercomindia.com/daily-news-wrap-up-indias-top-battery-energy-storage-tenders-in-2026"
  },
  {
   "market": "Bangladesh",
-  "event": "442 MW Solar-Plus-Storage Project EPC Tender",
+  "event": "442 MW solar-plus-storage project EPC tender bid submission",
   "date": "2027-02-16",
   "type": "Bid deadline",
   "url": "https://www.pv-magazine.com/2026/12/29/bangladesh-launches-epc-tender-for-442-mw-solar-plus-storage-project/"
@@ -47,5 +47,19 @@
   "date": "2027-03-01",
   "type": "Bid deadline",
   "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/latin-america-speeds-up-battery-storage-brazil-auctions-in-december-mexico-extends-registration--364873"
+ },
+ {
+  "market": "Brazil",
+  "event": "Transmission auction including battery storage systems",
+  "date": "2027-04-30",
+  "type": "Auction",
+  "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/primeiro-leilao-com-contratacao-de-baterias-na-transmissao-marcado-para-2027-tem-edital-enviado-para-o-tcu"
+ },
+ {
+  "market": "Germany",
+  "event": "Further power plant capacity auction",
+  "date": "2027-05-01",
+  "type": "Auction",
+  "url": "https://www.boerse-express.com/news/articles/rwe-aktie-die-klage-bremst-die-ausschreibung-nicht-972181"
  }
 ]

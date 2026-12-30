@@ -658,7 +658,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9za2Nmc1pmLUo2enA2MkNrMDBwcEpIcUpWNm95dXNTN2pQcE9lV01GaEZSU3ZzU25oUlM4d1Q4d1Y4cDhMZzZRRHBUV0Z3VWR5SlpBcVhlcFgwT2czQ1o0dEdpY3lTM3pHdG84Qk5fdWs?oc=5",
   "headline": "PacificLight Picks Sungrow for 167 MWh Battery at Jurong Island Gas Plant - ESG News",
   "date_added": "2026-12-29",
-  "type": "Project"
+  "type": "Project",
+  "money_checked": "2026-12-30"
  },
  {
   "region": "South Asia",
@@ -707,7 +708,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5rSzFIZVZLNVVlZVV6bEQ0R2xUeXR0a0JDTlpvUS1uTkFDYjc3U2NQRUZoQ2xmajJLeHVjMm5KejBmWENjOUNFLXB6U1d2c0VhYktUZFlKc0N1cXRwMTFtS1A3THE3Qm95NGxjWVpCWjYwTE5aOGc4VURxd0Zndw?oc=5",
   "headline": "148-MW hybrid energy project combines solar generation with 240-MWh battery storage - Interesting Engineering",
   "date_added": "2026-12-29",
-  "type": "Project"
+  "type": "Project",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -731,7 +733,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWXdpTFhWY0xiZ0I3YkVpRDdteGtrTkdPRlBPVUhIc3R6bDlDU3hzZ3hfblJlS0lCLUEwY2hJeEFlRktHMmlYUEpVbDF6QTlwV1AtUFZJb0ItMXpGZXNNelh0eWE2dDZlOGhVTF9rQUVwdEVlV0ttZUVKQlJZd01TdTdiNC1ualdhQ2lCRDMxM0VEY2llLTZoVzZ6TjQ5Z0xncDhyN0hhRQ?oc=5",
   "headline": "Germany finalizes grid tariff reform, keeps battery storage deadline - ESS News",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -755,7 +758,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMWs5RGxleHFRbjNxU3UycWhWU2hXZVVxNG1wUHY2Z0JKWUFlcFhjSUFjdE9ZLXpVN2NUREEtTEQ3MU9LaDluSjRoc1JaYmpCZmZJOUJDei12NjJOWlBUOFlIV1dyZWhmMGRKOTg0LWxNdVc1WGVBMVZJZE5PNjVBWUhEQzF0dFBQbUxUbncxYUYzQmt0U3Bjb0tB?oc=5",
   "headline": "Germany awards 2.23 GW in oversubscribed solar auction - pv magazine Global",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -779,13 +783,14 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOFktSkJ3eWdJMVRvZW5vVmt5TnBOb3FDd2hGU3F1emRpSGFsUTd6d0ZBNFFreUp5TVpTemloYzJsaTJtRG90eEY2bHoxTkl4eW5yd1hfZFpQTXZlMV9DN0syTV9sT2thby10ZzZuOHZOTmV0ZmV1blJOVDF0YkhoMHhMbWpMYnRaMDZELXhXVWpxWHl3NGR6UWRudzRUbkp6YV9xLUtKMF9hVXd6UXc?oc=5",
   "headline": "Germany offers 500 MW in first rooftop solar auction of 2027 - Solarbytes",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
-  "region": "Unassigned",
-  "country": null,
-  "developer": null,
+  "region": "South Asia",
+  "country": "Bangladesh",
+  "developer": "Bangladesh Power Development Board",
   "offtaker": null,
   "project_name": null,
   "mw": null,
@@ -803,7 +808,13 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQMTBDcEZkdGMwRzc4Qi1MZEViMHdlZTU1Z3FwdHZwYlRBOThVWC1sUm5CdWxJSnlwRnF6cGRpSFdMa3ZXWG05RWJiQjNrWF9FM0RFOEJrNEZOZzlHTkxvMFJMRDROc29aUXkwYmpQYWE2d19KcFdMcmFrdHFPTU1wa3ZkMzZqMHZ2eGVZZnFjRHp0emw3U1pxdG5ESDEzZHhlRmQyUDFlR19ERmhy?oc=5",
   "headline": "Bangladesh launches EPC tender for 442 MW solar-plus-storage project - pv magazine Global",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://www.pv-magazine.com/2026/12/29/bangladesh-launches-epc-tender-for-442-mw-solar-plus-storage-project/",
+   "https://www.pv-magazine.com/2026/10/08/bangladesh-approves-442-mw-solar-project-with-eight-hour-battery-storage/"
+  ],
+  "capex": "$200 million"
  },
  {
   "type": "Project",
@@ -827,7 +838,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYWM2bDB6VXJ1X0Zqa3pkR3AyMnlDTGlQNFRxWWhvalNjZXZvbU1CN3NuVHllQlRrVWRxcnQzeHhnUzdGWi05OVlMZDllR2JGZDQ4bFg0LTYzbzZ2bndyVlJhaG02d254U0loc2p1R3JlUkRUbmpZbm03Q2t4R212bm1obFdXTkEySkx1a2hBYXZFbThOYkJ3Yk1KaklTVmpCTFBEeUhETnJkQQ?oc=5",
   "headline": "CATL Partners with Entech to Expand Sodium-Ion Battery Storage in Europe - Energetica India Magazine",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -851,7 +863,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWHNxZ2RTaTFLTVpRVlIycS1JQ0FUbnpudXhJYXlKbWN6U2tuN3dDaWFkamlnd0xIMjlhVV9HdkZ1Y1h2RUVZSWtIR19FcGFOeURUUXpFcE1KeTVxVGxkejJ6T0FkaVZ3c1dKaERlWUNxZFIxNUVFektTVFNSUl8tUFN1X3owd0o5Q1FPWTZxTjdUcW9hdjNuSGtmYmdhT2hNTG5ZN01ISXpkU3RZaE4zWkdRLVdkeHFIVG1zZXRB?oc=5",
   "headline": "EVN splashes out $5.6bn on power infrastructure as LNG projects lag - Gas to Power Journal",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -875,7 +888,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/29/ppc-to-acquire-2-gwh-of-metlen-batteries-in-southeastern-europe/",
   "headline": "PPC to acquire 2 GWh of Metlen batteries in southeastern Europe",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -899,7 +913,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/29/zelestra-targets-northern-italy-with-1-gw-battery-strategy/",
   "headline": "Zelestra targets northern Italy with 1 GW battery strategy",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -8303,5 +8318,55 @@
   "headline": "GAIL Tenders 600 MW Solar Plus 550 MWh Battery Storage Project - Mercomindia.com",
   "announced": "2026-08-20",
   "date_added": "2026-08-20"
+ },
+ {
+  "type": "Project",
+  "region": "Europe",
+  "country": "Poland",
+  "developer": "PGE",
+  "offtaker": null,
+  "project_name": null,
+  "mw": null,
+  "mwh": null,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "Financed",
+  "capex": "EUR 150m",
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOVN3TGxaUTIzUHNEcDJIZHVETmQ3N2g4aThWNGJrd3VPOEY5YTF4T0x1Vjc0VUJBYkg0UjQwdURLeHNkVWdZaXNKM1NiQlhpc0FxbjdpdDIzUGpjQzNIS3FjQi1BZ29PX3VuaWVHaENYVkxkUVhJVXN4VHdhX29RLVdIYjhlU1Fna1AwQmZENHoyZ2dvUTFKOE4zZ2RZUQ?oc=5",
+  "headline": "EIB extends EUR 150m to PGE for battery storage in Poland - Renewables Now",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "South Asia",
+  "country": "India",
+  "developer": null,
+  "offtaker": null,
+  "project_name": null,
+  "mw": null,
+  "mwh": 12230.0,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": "Grant",
+  "status": "Operational",
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1rVnlETjRYSFVxaXBSXzVSaXJUaVhWdjJJMHJpckJUSjY0R1NUWl9RXzkwRmZROGUxTlBnMi11MTBZSVl0ZWpsLUc1ZXBjTEJvcExGd2VCZmJ0dFRZeFUxZ0NQZy1jMEROdnFMRExxVVdlNUZsTmJaby1Bdw?oc=5",
+  "headline": "India commissions just 1,060 MWh of 12,230 MWh VGF-backed BESS - Power Peak Digest",
+  "date_added": "2026-12-30"
  }
 ]
