@@ -8,7 +8,7 @@ from dedupe import merge
 
 ROOT = Path(__file__).resolve().parent.parent / "docs"
 COLS = ["date_added", "type", "region", "country", "developer", "offtaker", "project_name", "mw", "mwh",
-        "duration_hrs", "grid_zone", "revenue_model", "status", "auction_name", "award_price", "battery_supplier", "chemistry", "integrator", "pcs_supplier", "modeling_constraints", "source_url"]
+        "duration_hrs", "grid_zone", "revenue_model", "status", "capex", "auction_name", "award_price", "battery_supplier", "chemistry", "integrator", "pcs_supplier", "modeling_constraints", "source_url"]
 
 def load(name):
     path = ROOT / "data" / name

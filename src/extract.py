@@ -20,6 +20,7 @@ class Project(BaseModel):
     grid_zone: Optional[str]
     revenue_model: Optional[str]
     status: Optional[str]
+    capex: Optional[str]
     auction_name: Optional[str]
     award_price: Optional[str]
     battery_supplier: Optional[str]
@@ -40,6 +41,7 @@ Skip market commentary that names no project.
 type: Tender if bids are only being invited, otherwise Project.
 mw and mwh: the battery only, never solar or wind capacity (ignore MWp and MWdc).
 One record per announcement: do not split a total into its sites.
+capex: the stated project investment or financing with currency, exactly as written.
 ITEMS:
 """
 

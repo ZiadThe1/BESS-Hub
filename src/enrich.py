@@ -10,7 +10,7 @@ from extract import MODELS
 from main import load, save, excel
 from dedupe import merge
 
-FIELDS = ["developer", "country", "mw", "mwh", "status", "revenue_model", "battery_supplier"]
+FIELDS = ["developer", "country", "mw", "mwh", "status", "revenue_model", "battery_supplier", "capex"]
 
 class Fill(BaseModel):
     id: int
@@ -21,6 +21,7 @@ class Fill(BaseModel):
     status: Optional[str]
     revenue_model: Optional[str]
     battery_supplier: Optional[str]
+    capex: Optional[str]
 
 def research(p):
     name = " ".join(filter(None, [p.get("developer"), p.get("project_name")])) or p["headline"]
@@ -39,7 +40,7 @@ def supported(key, value, text):
     if key in ("mw", "mwh"):
         forms = [f"{value:g}", f"{value / 1000:g}"]
         return any(re.search(rf"(?<![\d.]){re.escape(f)}(?![\d.])", plain) for f in forms)
-    if key in ("developer", "country", "battery_supplier"):
+    if key in ("developer", "country", "battery_supplier", "capex"):
         return value.lower() in plain
     return True
 
