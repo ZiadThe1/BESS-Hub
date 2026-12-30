@@ -1,5 +1,12 @@
 [
  {
+  "market": "Germany",
+  "event": "Deadline to invest in batteries under network tariff reform",
+  "date": "2026-12-31",
+  "type": "Other",
+  "url": "https://www.msn.com/es-es/noticias/otras/bundesnetzagentur-cierra-la-reforma-de-tarifas-de-red-en-alemania-y-fija-el-31122026-para-invertir-en-bater%C3%ADas/ar-AA2ke0Hz"
+ },
+ {
   "market": "India",
   "event": "Standalone Battery Storage Project in Haryana Bid Deadline",
   "date": "2027-01-11",
@@ -43,21 +50,21 @@
  },
  {
   "market": "Mexico",
-  "event": "Storage Projects Strategic Call Registration Extension",
+  "event": "Extension of registration for strategic storage call",
   "date": "2027-03-01",
   "type": "Bid deadline",
-  "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/latin-america-speeds-up-battery-storage-brazil-auctions-in-december-mexico-extends-registration--364873"
+  "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/amrica-latina-acelera-el-almacenamiento-con-bateras-brasil-subasta-en-diciembre-y-mxico-extiende-su---364883"
  },
  {
   "market": "Brazil",
-  "event": "Transmission auction including battery storage systems",
+  "event": "Transmission auction featuring first battery storage contracting (Leilão de Transmissão nº 1/2027)",
   "date": "2027-04-30",
   "type": "Auction",
   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/primeiro-leilao-com-contratacao-de-baterias-na-transmissao-marcado-para-2027-tem-edital-enviado-para-o-tcu"
  },
  {
   "market": "Germany",
-  "event": "Further power plant capacity auction",
+  "event": "Further tender for two gigawatts",
   "date": "2027-05-01",
   "type": "Auction",
   "url": "https://www.boerse-express.com/news/articles/rwe-aktie-die-klage-bremst-die-ausschreibung-nicht-972181"

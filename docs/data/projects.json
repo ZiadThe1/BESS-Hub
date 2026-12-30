@@ -514,13 +514,13 @@
   "country": "Italy",
   "developer": "GreenGo",
   "offtaker": null,
-  "project_name": null,
+  "project_name": "Calabria and Puglia BESS cluster",
   "mw": 219.5,
   "mwh": 880.0,
   "duration_hrs": 4.0,
   "grid_zone": null,
-  "revenue_model": null,
-  "status": null,
+  "revenue_model": "Capacity Market",
+  "status": "Permitted",
   "auction_name": null,
   "award_price": null,
   "battery_supplier": null,
@@ -532,7 +532,8 @@
   "headline": "GreenGo secures 219.5 MW of storage with a total of 880 MWh across three BESS facilities in Calabria and Puglia - Renewable Energy Magazine",
   "date_added": "2026-12-29",
   "type": "Project",
-  "money_checked": "2026-12-30"
+  "money_checked": "2026-12-30",
+  "capex": "over 200 million euros"
  },
  {
   "region": "Europe",
@@ -938,7 +939,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/29/french-battery-developer-secures-e225-million-for-460-mw-rollout/",
   "headline": "French battery developer secures €225 million for 460 MW rollout",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -962,7 +964,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.ess-news.com/2026/12/29/spains-first-transmission-grid-battery-system-completes-construction/",
   "headline": "Spain’s first transmission-grid battery system completes construction",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -986,7 +989,8 @@
   "modeling_constraints": null,
   "source_url": "https://energiesmedia.com/cubico-430-mwh-battery-storage-italy/",
   "headline": "Cubico wins 430 MWh battery storage contract in Italy’s second MACSE auction for Basilicata project",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1011,7 +1015,8 @@
   "source_url": "https://www.greenbuildingafrica.co.za/mulilo-reaches-financial-close-on-308-mwh-rooikoppies-battery-project-in-south-africa/",
   "headline": "Mulilo reaches financial close on 308 MWh Rooikoppies battery project in South Africa",
   "date_added": "2026-12-29",
-  "announced": "2026-12-16"
+  "announced": "2026-12-16",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1037,7 +1042,8 @@
   "headline": "SMM ESS Flash | Three Investors Join RSBM's 48.8 MW/112.2 MWh Grid-Scale Battery Storage Project in Ibaraki, Japan",
   "date_added": "2026-12-29",
   "capex": null,
-  "announced": "2026-08-05"
+  "announced": "2026-08-05",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1062,7 +1068,12 @@
   "source_url": "https://finance.yahoo.com/energy/articles/charge-power-awarded-cod-management-120700160.html",
   "headline": "Charge Power awarded COD management for two Texas battery storage projects totaling 290 MW / 580 MWh",
   "date_added": "2026-12-29",
-  "announced": "2026-11-18"
+  "announced": "2026-11-18",
+  "money_checked": "2026-12-30",
+  "capex": "$126.1 million",
+  "extra_sources": [
+   "https://finance.yahoo.com/energy/articles/esvolta-closes-over-180-million-134100040.html"
+  ]
  },
  {
   "type": "Project",
@@ -1110,7 +1121,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.pv-magazine.com/2026/11/25/italy-awards-16-gwh-of-battery-storage-in-second-auction/",
   "headline": "Italy awards 16 GWh of battery storage in second auction",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1134,7 +1146,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.pv-magazine.com/2026/11/25/italy-awards-16-gwh-of-battery-storage-in-second-auction/",
   "headline": "Italy awards 16 GWh of battery storage in second auction",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1158,7 +1171,8 @@
   "modeling_constraints": null,
   "source_url": "https://www.pv-magazine.com/2026/11/25/italy-awards-16-gwh-of-battery-storage-in-second-auction/",
   "headline": "Italy awards 16 GWh of battery storage in second auction",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1183,7 +1197,8 @@
   "source_url": "https://inspenet.com/en/news/battery-storage-capacity-totals-416-mw-eu/",
   "headline": "Battery storage contracts total 416 MW in Europe",
   "date_added": "2026-12-29",
-  "announced": "2026-12-11"
+  "announced": "2026-12-11",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1207,7 +1222,8 @@
   "modeling_constraints": null,
   "source_url": "https://inspenet.com/en/news/battery-storage-capacity-totals-416-mw-eu/",
   "headline": "Battery storage contracts total 416 MW in Europe",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1231,7 +1247,8 @@
   "modeling_constraints": null,
   "source_url": "https://inspenet.com/en/news/battery-storage-capacity-totals-416-mw-eu/",
   "headline": "Battery storage contracts total 416 MW in Europe",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1255,7 +1272,8 @@
   "modeling_constraints": null,
   "source_url": "https://renewablesnow.com/news/return-signs-120-mw-storage-tolling-agreement-with-ttep-netherlands-1307364/",
   "headline": "Return signs 120-MW storage tolling agreement with TTEP Netherlands",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1279,7 +1297,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.metal.com/newscontent/4FG4H5PVRXYRXY5HJ3BD5KR7ZUV644ICATHTWAA-smm-news-flash-edpr-signs-tolling-deals-for-166-mw664-mwh-of-battery-storage-in-poland",
   "headline": "SMM News Flash | EDPR Signs Tolling Deals for 166 MW/664 MWh of Battery Storage in Poland",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1303,7 +1322,8 @@
   "modeling_constraints": null,
   "source_url": "https://news.metal.com/newscontent/4FG4H5PVRXYRXY5HJ3BD5KR7ZUV644ICATHTWAA-smm-news-flash-edpr-signs-tolling-deals-for-166-mw664-mwh-of-battery-storage-in-poland",
   "headline": "SMM News Flash | EDPR Signs Tolling Deals for 166 MW/664 MWh of Battery Storage in Poland",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1328,7 +1348,8 @@
   "source_url": "https://www.livemint.com/companies/news/adani-green-doubles-down-on-battery-storage-at-khavda-takes-capacity-to-10-14-gwh-what-it-means-for-india-11796744073458.html",
   "headline": "Adani Green doubles down on battery storage at Khavda, takes capacity to 10.14 GWh: What it means for India",
   "date_added": "2026-12-29",
-  "announced": "2026-12-08"
+  "announced": "2026-12-08",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1353,7 +1374,8 @@
   "source_url": "https://finance.yahoo.com/energy/articles/second-life-battery-project-b2u-105125698.html",
   "headline": "‘Second-life’ battery project is B2U’s second in ERCOT, with more on the way",
   "date_added": "2026-12-29",
-  "announced": "2026-10-21"
+  "announced": "2026-10-21",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1378,7 +1400,8 @@
   "source_url": "https://markets.businessinsider.com/news/stocks/charge-power-awarded-cod-management-for-two-texas-battery-storage-projects-totaling-290-mw-580-mwh-1036768502",
   "headline": "Charge Power awarded COD management for two Texas battery storage projects totaling 290 MW / 580 MWh",
   "date_added": "2026-12-29",
-  "announced": "2026-11-24"
+  "announced": "2026-11-24",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1402,7 +1425,8 @@
   "modeling_constraints": null,
   "source_url": "https://markets.businessinsider.com/news/stocks/charge-power-awarded-cod-management-for-two-texas-battery-storage-projects-totaling-290-mw-580-mwh-1036768502",
   "headline": "Charge Power awarded COD management for two Texas battery storage projects totaling 290 MW / 580 MWh",
-  "date_added": "2026-12-29"
+  "date_added": "2026-12-29",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1427,7 +1451,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPblNhUDFyZkdnc0pDUlM3R0lfMmZUVUhNbHBnZEMwOUk0WExNek1JTUpnOW1GcjlXUS1SYUtQVTJVUGRIczBVUXZvN2h2SWRvUy1oWU1IZGFlWk1hVG5tdllfMUlya2FlSXZTRHFLOHYzVldBa2xzZlJUQ1czQ3FzUi1MUlR0bW5fVWdtbTdDbEFQeW8?oc=5",
   "headline": "FRV acquires 381.5 MW of battery storage projects in Italy - Renewable Energy Magazine",
   "announced": "2026-12-04",
-  "date_added": "2026-12-04"
+  "date_added": "2026-12-04",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -8367,6 +8392,31 @@
   "modeling_constraints": null,
   "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1rVnlETjRYSFVxaXBSXzVSaXJUaVhWdjJJMHJpckJUSjY0R1NUWl9RXzkwRmZROGUxTlBnMi11MTBZSVl0ZWpsLUc1ZXBjTEJvcExGd2VCZmJ0dFRZeFUxZ0NQZy1jMEROdnFMRExxVVdlNUZsTmJaby1Bdw?oc=5",
   "headline": "India commissions just 1,060 MWh of 12,230 MWh VGF-backed BESS - Power Peak Digest",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "MENA",
+  "country": "Egypt",
+  "developer": "CLN Energy",
+  "offtaker": null,
+  "project_name": null,
+  "mw": null,
+  "mwh": null,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "Announced",
+  "capex": "$50 million",
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://www.ecofinagency.com/news/1712-61946-india-s-cln-energy-joins-egypt-s-battery-storage-rush-with-50-million-plant-plan",
+  "headline": "India’s CLN Energy Joins Egypt’s Battery Storage Rush With $50 Million Plant Plan",
   "date_added": "2026-12-30"
  }
 ]
