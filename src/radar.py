@@ -10,6 +10,8 @@ TOPICS = {
     "Ancillary and inertia": '"inertia market" OR "ancillary services" battery storage',
     "Tenders": 'tender "battery energy storage"',
     "Spreads and curtailment": 'curtailment OR "price spread" battery storage',
+    "Cost reports": '"battery storage" (cost OR price) (BNEF OR NREL OR Ember OR IEA) survey',
+    "Grid connection queues": '"interconnection queue" OR "grid connection queue" battery storage GW',
 }
 
 out, seen = [], set()
