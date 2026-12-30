@@ -14,24 +14,68 @@ function plot(v,head,config){
   config.options={maintainAspectRatio:false,...config.options};money.push(new Chart(el("canvas","",wrap),config));
 }
 const bar=(labels,sets,extra={})=>({type:"bar",data:{labels,datasets:sets.map(([label,d,c])=>({label,data:d,backgroundColor:c}))},options:extra});
+// Published auction results: [market, price, basis, source]
+const AUCTIONS=[
+ ["Italy MACSE, Nov 2026","EUR 11,382","per MWh-year, weighted average","https://taiyangnews.info/storage/italy-second-macse-storage-auction-results"],
+ ["Italy capacity market 2028, North and Centre-North","EUR 86,000","per de-rated MW-year, new capacity","https://download.terna.it/terna/Terna_capacity_market_esiti_asta_2028_8df60565531cb86.pdf"],
+ ["Italy capacity market 2028, South","EUR 35,000","per de-rated MW-year, new capacity","https://download.terna.it/terna/Terna_capacity_market_esiti_asta_2028_8df60565531cb86.pdf"],
+ ["Italy capacity market 2028, Sicily","EUR 48,000","per de-rated MW-year, new capacity","https://download.terna.it/terna/Terna_capacity_market_esiti_asta_2028_8df60565531cb86.pdf"],
+ ["Brazil LRCAP, Dec 2026, local content","BRL 817,000","per MW-year, average, provisional","https://www.ess-news.com/2026/12/03/brazils-first-battery-capacity-auction-awards-2-17-gw-at-53-58-discount/"],
+ ["Brazil LRCAP, Dec 2026, open","BRL 738,000","per MW-year, average, provisional","http://www.pv-magazine.com/2026/12/07/brazils-storage-auctions-secure-3-gw-of-capacity-confirm-competitiveness-of-local-content/"]];
+const link2=(text,url,p)=>{if(/^https?:/.test(url)){const a=el("a",text,p);a.href=url;a.target="_blank";a.rel="noopener"}};
+function table(v,heads,rows){
+  const wrap=el("div","",v);wrap.style.overflowX="auto";const t=el("table","",wrap);t.style.cssText="border-collapse:collapse;width:100%;font-size:13px;background:var(--card)";
+  [heads,...rows].forEach((r,i)=>{const tr=el("tr","",t);r.forEach(x=>{const c=el(i?"td":"th","",tr);c.style.cssText="padding:6px;border-bottom:1px solid var(--line);text-align:left";x&&x.url?link2("Open",x.url,c):c.textContent=x??""})});
+}
+function perKwh(p){ // only plain US dollar amounts
+  const m=/(?:^|[^A-Z])(?:US\$|USD|\$)\s?([\d,.]+)\s?(billion|bn|million|m\b)/i.exec(p.capex||"");
+  if(!m||!p.mwh)return "";
+  return Math.round(parseFloat(m[1].replaceAll(",",""))*(/^b/i.test(m[2])?1e9:1e6)/(p.mwh*1000));
+}
+let allDeals=[];
+fetch("data/projects.json").then(r=>r.json()).then(d=>{allDeals=d}).catch(()=>{});
+const when=p=>Date.parse(p.announced||"");
+function estimate(p){
+  const usable=allDeals.filter(c=>{const k=perKwh(c);return k>=50&&k<=1000&&c.source_url!==p.source_url&&c.status!=="M&A"});
+  const near=c=>(!when(p)||!when(c)||Math.abs(when(p)-when(c))<=365*864e5)&&(!p.duration_hrs||!c.duration_hrs||Math.abs(p.duration_hrs-c.duration_hrs)<=1.5);
+  for(const [basis,same] of [["country",c=>p.country&&c.country===p.country],["region",c=>p.region!=="Unassigned"&&c.region===p.region]]){
+    const k=usable.filter(c=>same(c)&&near(c)).map(perKwh).sort((a,b)=>a-b);
+    if(k.length>=3){
+      const mid=Math.floor(k.length/2),med=k.length%2?k[mid]:(k[mid-1]+k[mid])/2,usd=x=>(x*p.mwh/1000).toFixed(0);
+      return [usd(med),`${usd(k[0])} to ${usd(k[k.length-1])}`,`${k.length} similar deals, same ${basis}`];
+    }
+  }
+  return [(109*p.mwh/1000).toFixed(0),"",`BNEF 2026 global turnkey average (US$109/kWh), not project-specific`];
+}
 views.Finance=v=>{
-  money.forEach(c=>c.destroy());money=[];
-  el("h3","CAPEX estimator",v);
-  const row=el("div","",v,"row"),input=(label,val)=>{const w=el("label",label+" ",row),i=el("input","",w);i.type="number";i.min=0;i.value=val;i.style.width="90px";return i};
-  const mw=input("MW",100),hrs=input("Hours",4),price=input("US$/kWh",125),out=el("div","",v,"kpis");
-  const calc=()=>{const total=mw.value*hrs.value*price.value/1000;out.replaceChildren();
-    [["Total, US$ million",total],["Battery cabinets",total*210/334],["Everything else",total*124/334]].forEach(([l,n])=>{const c=el("div","",out);el("b",n.toFixed(1),c);el("span",l,c)})};
-  [mw,hrs,price].forEach(i=>i.oninput=calc);calc();
-  el("p","The split uses NREL's US model (US$210 of US$334/kWh is battery cabinets). Other countries differ. Enter your own price: turnkey prices exclude some project costs.",v);
-  plot(v,"Four-hour turnkey cost BNEF expects by 2036 (US$/kWh)",bar(["China","India","Europe","US"],[["2036",[48,71,90,126],"#0f7c80"]]));
-  el("p","BNEF 2026 global average turnkey price: US$109/kWh (2 h: 110, 4 h: 108). US figure assumes Chinese-sourced batteries.",v);cite(v,"bnef");
-  plot(v,"US installed four-hour cost projection (2024 US$/kWh)",bar(["2024 actual","2030 low","2030 mid","2030 high"],[["US$/kWh",[334,207,279,354],"#f2a541"]]));
-  el("p","NREL's installed cost is not comparable with BNEF's turnkey price: it covers more.",v);cite(v,"nrel");
-  el("h3","Investment reported in tracked deals",v);
-  const deals=data.filter(p=>p.capex);
-  if(!deals.length)el("p","None captured yet. New scans and enrichment add it when an article states it.",v);
-  deals.forEach(p=>{el("div",`${title(p)}: ${p.capex}`,v);card(p,v)});
-  if(deals.length)el("p","A reported investment may include solar, grid works or financing, so check before comparing.",v);
+  const deals=data.filter(p=>p.capex||p.award_price).sort((a,b)=>(b.announced||"").localeCompare(a.announced||""));
+  const kpi=el("div","",v,"kpis");
+  [["With financials",deals.length],["With award price",data.filter(p=>p.award_price).length],["Coverage",(data.length?Math.round(deals.length/data.length*100):0)+"%"]].forEach(([l,n])=>{const c=el("div","",kpi);el("b",n,c);el("span",l,c)});
+  el("h3","Project financials from tracked deals",v);
+  const heads=["Date","Project","Country","MW","MWh","Award price","Investment or financing","US$/kWh","Source"];
+  const rows=deals.map(p=>[p.announced,title(p),p.country,p.mw,p.mwh,p.award_price,p.capex,perKwh(p),{url:p.source_url}]);
+  if(rows.length)table(v,heads,rows);else el("p","No figures captured for this market yet.",v);
+  if(rows.length)el("button","Export CSV",el("div","",v,"row")).onclick=()=>{
+    const q=x=>{let s=String(x?.url??x??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+    file("bess-finance.csv","\ufeff"+[heads,...rows].map(r=>r.map(q).join(",")).join("\n"));
+  };
+  el("p","US$/kWh is calculated only for plain US dollar figures. The amount may cover solar, grid works or a whole portfolio, so open the source before quoting it.",v);
+  el("h3","Estimated cost where none is published",v);
+  const note=el("div","",v,"item");note.style.cssText="cursor:default;border-left-color:#f2a541";
+  el("b","Disclaimer: these are estimates, not reported prices.",note);
+  el("div","Each uses the median US$/kWh of at least 3 tracked deals from the same country or region, within 12 months and similar duration where known. Failing that, a global equipment benchmark is used, which is usually lower than full project cost. Do not quote them as project costs or use them for investment decisions.",note);
+  const guess=data.filter(p=>p.mwh&&!p.capex&&p.type!=="Tender"&&p.status!=="M&A").map(p=>[p.announced,title(p),p.country,p.mwh,...estimate(p)]);
+  const cols=["Date","Project","Country","MWh","Estimate, US$ million","Range, US$ million","Based on"];
+  if(guess.length){
+    table(v,cols,guess);
+    el("button","Export estimates CSV",el("div","",v,"row")).onclick=()=>{
+      const q=x=>{let s=String(x??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+      file("bess-estimates.csv","\ufeff"+['"ESTIMATES, NOT REPORTED PRICES"',...[cols,...guess].map(r=>r.map(q).join(","))].join("\n"));
+    };
+  } else el("p","No projects with a known MWh are missing a cost here.",v);
+  el("h3","Published auction results (all markets, fixed at 30 Dec 2026)",v);
+  table(v,["Auction","Price","Basis","Source"],AUCTIONS.map(([a,b,c,u])=>[a,b,c,{url:u}]));
+  el("p","Different currencies and units: do not compare these directly.",v);
 };
 const analysis=views.Analysis;
 views.Analysis=v=>{
