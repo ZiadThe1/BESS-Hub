@@ -88,3 +88,35 @@ views.Analysis=v=>{
 };
 
 if(typeof document!=="undefined"&&document.createElement){const x=document.createElement("script");x.src="extras.js";document.body.append(x)}
+
+// Charts above the Finance tables
+const tables=views.Finance;
+views.Finance=v=>{
+  const top=el("div","",v),rest=el("div","",v);
+  tables(rest); // resets old charts first
+  const usd=p=>{const m=/(?:^|[^A-Z])(?:US\$|USD|\$)\s?([\d,.]+)\s?(billion|bn|million|m\b)/i.exec(p.capex||"");return m?parseFloat(m[1].replaceAll(",",""))*(/^b/i.test(m[2])?1000:1):0};
+  const deals=data.filter(p=>p.type!=="Tender"&&p.status!=="M&A");
+  const real=deals.filter(p=>usd(p)>0),other=deals.filter(p=>(p.capex||p.award_price)&&!usd(p));
+  const guess=deals.filter(p=>!p.capex&&p.mwh),none=deals.length-real.length-other.length-guess.length;
+  plot(top,"What we know about project costs",{type:"doughnut",data:{labels:["Reported in US$","Reported, other currency or auction price","Estimate only","No basis to estimate"],
+    datasets:[{data:[real.length,other.length,guess.length,none],backgroundColor:["#0f7c80","#3fc1c0","#f2a541","#8a9ba8"]}]},options:{plugins:{legend:{position:"bottom"}}}});
+  const sideways={indexAxis:"y",plugins:{legend:{display:false}}};
+  const big=[...real].sort((a,b)=>usd(b)-usd(a)).slice(0,10);
+  if(big.length)plot(top,"Largest reported investments (US$ million)",bar(big.map(p=>title(p).slice(0,40)),[["Reported",big.map(usd),"#0f7c80"]],sideways));
+  const sums={};
+  const add=(p,i,x)=>{const c=p.country||"Unknown";(sums[c]??=[0,0])[i]+=x};
+  real.forEach(p=>add(p,0,usd(p)));
+  guess.forEach(p=>add(p,1,Number(estimate(p)[0])));
+  const names=Object.keys(sums).sort((a,b)=>sums[b][0]+sums[b][1]-sums[a][0]-sums[a][1]).slice(0,10);
+  if(names.length){
+    plot(top,"Cost by country (US$ million): reported and estimated",bar(names,[["Reported",names.map(n=>sums[n][0]),"#0f7c80"],["Estimate",names.map(n=>Math.round(sums[n][1])),"#f2a541"]],{indexAxis:"y"}));
+    el("p","Orange bars are estimates, not reported prices. Reported amounts may cover more than the battery.",top);
+  }
+  const points=real.filter(p=>p.mwh&&p.announced&&perKwh(p)>=50&&perKwh(p)<=1000);
+  if(points.length>2)plot(top,"Reported investment per kWh over time (US$)",{type:"scatter",data:{datasets:[{label:"Tracked deals",data:points.map(p=>({x:Date.parse(p.announced),y:perKwh(p)})),backgroundColor:"#0f7c80",pointRadius:5}]},
+    options:{plugins:{tooltip:{callbacks:{label:c=>`${title(points[c.dataIndex])}: US$${c.parsed.y}/kWh`}}},scales:{x:{ticks:{callback:t=>new Date(t).toISOString().slice(0,7)}}}}});
+  plot(top,"Italy capacity market 2028, new capacity (EUR per de-rated MW-year)",bar(["North and Centre-North","Sicily","South"],[["EUR",[86000,48000,35000],"#5b6ee1"]],{plugins:{legend:{display:false}}}));
+  plot(top,"Brazil storage auctions 2026 (BRL per MW-year)",bar(["Local content","Open"],[["BRL",[817000,738000],"#9d6bbf"]],{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}));
+  plot(top,"US installed four-hour cost projection, NREL (2024 US$/kWh)",bar(["2024","2030 low","2030 mid","2030 high"],[["US$/kWh",[334,207,279,354],"#d1495b"]],{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}));
+  cite(top,"nrel");
+};

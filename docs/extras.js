@@ -5,11 +5,41 @@ let events=[],prices={},company="",zone="",line;
 const nav=document.getElementById("nav");nav.style.overflowX="auto";
 const st=el("style","#nav button{flex:1 0 auto;padding:14px 12px}",document.body);
 const anchor=(t,u,p)=>{if(/^https?:/.test(u)){const a=el("a",t,p);a.href=u;a.target="_blank";a.rel="noopener"}};
+const DAY=864e5,iso=t=>new Date(t).toISOString().slice(0,10);
+let mine=[],kind="All types",span=7,comment="";
+try{mine=JSON.parse(localStorage.getItem("bess-events"))||[];comment=localStorage.getItem("bess-comment")||""}catch{}
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const picked=()=>document.querySelector("header select")?.value||"All markets";
+function upcoming(){
+  const today=iso(Date.now()),m=picked().split(" (")[0];
+  return [...events,...mine].filter(e=>e.date>=today&&(picked()==="All markets"||(e.market+" "+e.event).toLowerCase().includes(m.toLowerCase()))).sort((a,b)=>a.date.localeCompare(b.date));
+}
+const left=e=>Math.round((Date.parse(e.date)-Date.parse(iso(Date.now())))/DAY);
+function ics(list){
+  const clean=t=>String(t).replace(/[\\;,]/g,"\\$&").replace(/\r?\n/g," ");
+  file("bess-calendar.ics",["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BESS Hub//EN",...list.flatMap((e,i)=>["BEGIN:VEVENT",`UID:${e.date}-${i}@bess-hub`,`DTSTAMP:${iso(Date.now()).replaceAll("-","")}T000000Z`,`DTSTART;VALUE=DATE:${e.date.replaceAll("-","")}`,`SUMMARY:${clean(e.market+": "+e.event)}`,`DESCRIPTION:${clean(e.url||"Added by me")}`,"END:VEVENT"]),"END:VCALENDAR"].join("\r\n"));
+}
 views.Calendar=v=>{
-  el("h3","Upcoming tenders and auctions",v);
-  const today=new Date().toISOString().slice(0,10),next=events.filter(e=>e.date>=today);
-  if(!next.length)el("p","No dated events captured yet.",v);
-  next.forEach(e=>{const c=el("div","",v,"item");el("b",`${e.date}, ${e.market}`,c);el("small",`${e.event}. In ${Math.ceil((Date.parse(e.date)-Date.now())/864e5)} days.`,c);anchor("Confirm in source",e.url,c)});
+  const all=upcoming(),kp=el("div","",v,"kpis");
+  [["Next 30 days",all.filter(e=>left(e)<=30).length],["31 to 90 days",all.filter(e=>left(e)>30&&left(e)<=90).length],["All upcoming",all.length]].forEach(([l,n])=>{const c=el("div","",kp);el("b",n,c);el("span",l,c)});
+  const bar=el("div","",v,"row"),s=el("select","",bar);
+  ["All types",...new Set(all.map(e=>e.type||"Other"))].forEach(k=>el("option",k,s));s.value=kind;s.onchange=()=>{kind=s.value;draw()};
+  const list=all.filter(e=>kind==="All types"||(e.type||"Other")===kind);
+  el("button","Add to my calendar (.ics)",bar).onclick=()=>ics(list);
+  let month="";
+  list.forEach(e=>{
+    const m=new Date(e.date+"T00:00:00Z").toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
+    if(m!==month){month=m;el("h3",m,v)}
+    const c=el("div","",v,"item"),n=left(e);c.style.cursor="default";c.style.borderLeftColor=n<=14?"#d1495b":n<=45?"#f2a541":"var(--teal)";
+    el("b",`${Number(e.date.slice(8))} · ${e.market}`,c);el("small",`${e.event}. ${e.type||"Other"}, ${n===0?"today":"in "+n+" days"}.`,c);
+    if(e.url)anchor("Confirm in source",e.url,c);
+    else el("button","Remove",c).onclick=()=>{mine=mine.filter(x=>x!==e);keep("bess-events",JSON.stringify(mine));draw()};
+  });
+  if(!list.length)el("p","No dated events for this selection. Add the ones you know below.",v);
+  el("h3","Add your own date",v);
+  const f=el("div","",v,"row"),d=el("input","",f),mk=el("input","",f),what=el("input","",f);d.type="date";mk.placeholder="Market";what.placeholder="What happens";
+  el("button","Add",f).onclick=()=>{if(!d.value||!mk.value||!what.value)return;mine.push({date:d.value,market:mk.value,event:what.value,type:"My date"});keep("bess-events",JSON.stringify(mine));draw()};
+  el("p","Dates you add stay on this device. Red is within 14 days, orange within 45.",v);
 };
 views.Revenue=v=>{
   el("h3","Day-ahead price spreads, Europe",v);
@@ -22,20 +52,34 @@ views.Revenue=v=>{
   el("p","Monthly average of each day's highest minus lowest price hours (UTC days). This is a perfect-foresight indicator before losses, fees and ancillary income, not expected revenue. Current month is partial.",v);
   anchor("Data: energy-charts.info, Bundesnetzagentur | SMARD.de, CC BY 4.0","https://energy-charts.info",v);
 };
-function digest(){
-  const since=new Date(Date.now()-7*864e5).toISOString().slice(0,10),today=new Date().toISOString().slice(0,10);
-  const fresh=data.filter(p=>(p.announced||p.date_added)>=since);
-  const out=[`BESS weekly digest, ${today}`,"",`NEW DEALS (${fresh.length})`];
-  fresh.slice(-15).forEach(p=>out.push(`- ${title(p)}${p.country?", "+p.country:""}${p.mwh?", "+p.mwh+" MWh":""}: ${p.source_url}`));
-  out.push("","UPCOMING DATES");events.filter(e=>e.date>=today).slice(0,8).forEach(e=>out.push(`- ${e.date} ${e.market}: ${e.event}`));
-  out.push("","RULES AND TENDERS IN THE NEWS");news.slice(0,8).forEach(n=>out.push(`- ${n.title}`));
-  out.push("","AI-collected from news. Verify before relying on it.");return out.join("\n");
+function report(){
+  const now=Date.now(),from=iso(now-span*DAY),before=iso(now-2*span*DAY),date=p=>p.announced||"";
+  const deals=data.filter(p=>p.type!=="Tender"&&p.status!=="M&A"),fresh=deals.filter(p=>date(p)>=from),prior=deals.filter(p=>date(p)>=before&&date(p)<from);
+  const gwh=l=>(l.reduce((t,p)=>t+(p.mwh||0),0)/1000).toFixed(1),markets_={};
+  fresh.forEach(p=>{if(p.country)markets_[p.country]=(markets_[p.country]||0)+1});
+  const busiest=Object.entries(markets_).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>`${k} (${n})`).join(", ");
+  const line=p=>({text:[title(p),p.country,p.developer,p.mwh&&p.mwh+" MWh",p.status].filter(Boolean).join(" · "),url:p.source_url});
+  return {title:`BESS market digest: ${picked()}, ${from} to ${iso(now)}`,sections:[
+    ["At a glance",[{text:`${fresh.length} announced deals, ${gwh(fresh)} GWh reported (previous ${span} days: ${prior.length} deals, ${gwh(prior)} GWh).`},...(busiest?[{text:"Most active: "+busiest+"."}]:[])]],
+    ["My comment",comment?[{text:comment}]:[]],
+    ["Largest deals",[...fresh].sort((a,b)=>(b.mwh||0)-(a.mwh||0)).slice(0,5).map(line)],
+    ["Open tenders",data.filter(p=>p.type==="Tender"&&date(p)>=from).slice(0,5).map(line)],
+    ["Dates in the next 60 days",upcoming().filter(e=>left(e)<=60).slice(0,8).map(e=>({text:`${e.date} · ${e.market}: ${e.event}`,url:e.url}))],
+    ["Rules and auctions in the news",news.slice(0,6).map(n=>({text:n.title,url:n.url}))]
+  ].filter(x=>x[1].length),foot:"AI-collected from news, counted by publication date. Verify before relying on it. Prepared by Ziad Abdelfattah."};
 }
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 views.Digest=v=>{
-  const text=digest(),b=el("div","",v,"row");
-  el("button","Copy",b).onclick=e=>navigator.clipboard.writeText(text).then(()=>e.target.textContent="Copied");
-  el("button","Download",b).onclick=()=>file("bess-digest.txt",text);
-  el("pre",text,v).style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:12px";
+  const r=report(),bar=el("div","",v,"row"),s=el("select","",bar);
+  [[7,"Last 7 days"],[14,"Last 14 days"],[30,"Last 30 days"]].forEach(([n,l])=>{el("option",l,s).value=n});s.value=span;s.onchange=()=>{span=Number(s.value);draw()};
+  const plain=[r.title,"",...r.sections.flatMap(([h,l])=>[h.toUpperCase(),...l.map(x=>"- "+x.text+(x.url?"\n  "+x.url:"")),""]),r.foot].join("\n");
+  el("button","Copy",bar).onclick=e=>navigator.clipboard.writeText(plain).then(()=>e.target.textContent="Copied");
+  el("button","Download Word",bar).onclick=()=>file("bess-digest.doc",`<html><head><meta charset="utf-8"></head><body style="font-family:Calibri"><h1 style="color:#0b2545">${esc(r.title)}</h1>`+r.sections.map(([h,l])=>`<h2 style="color:#0f7c80">${esc(h)}</h2><ul>`+l.map(x=>`<li>${esc(x.text)}${/^https?:/.test(x.url)?` (<a href="${esc(x.url)}">source</a>)`:""}</li>`).join("")+"</ul>").join("")+`<p><i>${esc(r.foot)}</i></p></body></html>`);
+  const t=el("textarea","",v);t.rows=3;t.placeholder="Your comment: what this means for us and what to do next";t.value=comment;
+  t.onchange=()=>{comment=t.value;keep("bess-comment",comment);draw()};
+  const page=el("div","",v,"item");page.style.cursor="default";el("h3",r.title,page);
+  r.sections.forEach(([h,l])=>{el("h4",h,page);const u=el("ul","",page);l.forEach(x=>{const li=el("li",x.text+" ",u);if(x.url)anchor("source",x.url,li)})});
+  el("small",r.foot,page);
 };
 const companies=views.Companies;
 views.Companies=v=>{
