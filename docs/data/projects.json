@@ -1616,7 +1616,8 @@
   "headline": "Sungrow, Actuate announce 380 MW storage BESS transaction in Spain - Evertiq",
   "announced": "2026-12-04",
   "date_added": "2026-12-04",
-  "money_checked": "2026-12-30"
+  "money_checked": "2026-12-30",
+  "capex": null
  },
  {
   "type": "Project",
@@ -1735,8 +1736,8 @@
   "offtaker": null,
   "project_name": null,
   "mw": 180.0,
-  "mwh": null,
-  "duration_hrs": null,
+  "mwh": 720.0,
+  "duration_hrs": 4.0,
   "grid_zone": null,
   "revenue_model": null,
   "status": "Announced",
@@ -1750,7 +1751,11 @@
   "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOcmd6NkdPdGFuU0R1OFhKeHFfN2lNQTg5b19wVHFIeDFadjRjcUFIQW9YQzdhTllabV9LQS1oOVc0RkNPSU8xRzg3MW9fNFgzOVNUVkNvYlpjSjFRck9DUWQ3STFBZTlRS1ZUZHlsRkRuSHVRcld3RmhJS2N4YWxncjZiN1o5VW94QUtnaHdHdHNnNmN4QWlEMGtYWDg0YnprdzNObmxxRnN2R3JRZTVhWVVPQWR2YXNsenp5NmxiRDd2Z0NDU1ExcWpMRnRKQWhrQnVpODlyVjJjUktGcHZV?oc=5",
   "headline": "Scatec awarded 180 MW battery storage capacity in Brazil through federal auction - TradingView",
   "announced": "2026-12-04",
-  "date_added": "2026-12-04"
+  "date_added": "2026-12-04",
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://finance.yahoo.com/markets/stocks/articles/scatec-ob-scatc-wins-brazil-061349344.html"
+  ]
  },
  {
   "type": "Project",
@@ -1775,7 +1780,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOWJ0OFR0aG9UNHdTODZBRmhVc1Uxak9jYW44bUFZTnhaQXlQdzRsTTZvYUJvM0JrODBsX3JkNGVtTmpLTVRlYlRnUlIzb3BlZ0prVzdPcWpRWW5yRDIwYU84Z2F1UzNXQkFTREhjOUYxXzZOWXU1VjBpNmczVVgwbGVnR3Y5NDdITUVv?oc=5",
   "headline": "ENGIE Secures 300 MW Of Battery Storage In Brazil - TaiyangNews",
   "announced": "2026-12-08",
-  "date_added": "2026-12-08"
+  "date_added": "2026-12-08",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1800,7 +1806,12 @@
   "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOczNiR3pELUhHRWJBVkU3RjUtajlGMVItOGtyTEpvWXluZmNqelM2YlFYYUJPMnlDN2RCRG5MMDhIWkc3aUNPVm1ybjEzR3NHMm5vc1RKQjRsX05sdDlYQjh2Y1plNTVnTlJBamtLMWdXclhxSm9jRmpUWXhBaUJPeWNMaXVtOWx5UGpaV2lTd0lnYmhpSzBjY3dDMUxyNms?oc=5",
   "headline": "Neoenergia wins 90 MW of further battery storage in Brazil - Renewables Now",
   "announced": "2026-12-07",
-  "date_added": "2026-12-07"
+  "date_added": "2026-12-07",
+  "money_checked": "2026-12-30",
+  "capex": "BRL 1.44 billion",
+  "extra_sources": [
+   "https://news.metal.com/newscontent/FMCKPMZU5CXVLJD6CGELIXTWMBAXCCEWH66TY4Q-smm-pv-ess-flash-neoenergia-plans-250-mw-of-batteries-at-brazilian-wind-and-solar-sites"
+  ]
  },
  {
   "type": "Project",
@@ -1825,7 +1836,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdWwzUXNFcWNGWDF0NHFVdlN0YkxDTnRLTTNOR1NsVVFkTlVGeXE0M0xRclQ2b2IxdUVfZlFLdTFoVTUwd2ZVNC00d3VxMkpVaHpMZUt6SVQ0bWljeXNDV1A1LVhxZW9ZakRYelNsRDk2akF4NDNtMlVDV0daamZnU09QcXVfVXltZUVRMEV4QUF0QQ?oc=5",
   "headline": "Celeo Secures 150 MW/600 MWh Of BESS Projects In Brazil - TaiyangNews",
   "announced": "2026-12-07",
-  "date_added": "2026-12-07"
+  "date_added": "2026-12-07",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1850,13 +1862,14 @@
   "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWlBrNmRoUUZBQzZMaUQya2NMUGxxU0RwRUljU2hkWm1scElvcVdmdk1qcHFWVW5ZWl8zd01WLVNZQzRJNmxOUl9UNU1hRDFfRjUza1BFS0RES0JqbEdhSXMxNVEyeVNvM2ZxTUYzODJrczlmM1lNYW91YU5TbVlTOUF5ZTl3NWZMRWNLVmNjQzNRQW9xZncwTk9LaTlhR3pEZktWbXdyNkttRzYyTEFpZElRUDJNZ1RzU3hjNXJn?oc=5",
   "headline": "Iberdrola wins seven battery storage projects in Brazil totalling 210 MW - Iberdrola",
   "announced": "2026-12-04",
-  "date_added": "2026-12-04"
+  "date_added": "2026-12-04",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
   "region": "MENA",
   "country": "Morocco",
-  "developer": null,
+  "developer": "Masdar",
   "offtaker": null,
   "project_name": null,
   "mw": null,
@@ -1866,7 +1879,7 @@
   "revenue_model": null,
   "status": "Announced",
   "auction_name": null,
-  "award_price": null,
+  "award_price": "$0.02485/kWh",
   "battery_supplier": null,
   "chemistry": null,
   "integrator": null,
@@ -1875,7 +1888,11 @@
   "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWTR6cG8yb0s1MVIzLUh0VWV0dmM2ZkNST1FJeVFScmtpV1FOUnhuaDlkTVZmMGh0UENLNjNpYkMyVXo1LVJhNUxud29mSzlkYWNkRlBQR3IxcTlYUWRqcFJMaDFpT1dSOFVXNFdrNlpYN0kzcmpVM0ZfSE9kSDliSHNOa3IwRkJUcE1jQjlNQ0dJcVZVUXBBbE5uMVFwd0U?oc=5",
   "headline": "Morocco prepares to launch 1.6 GWh battery storage project - Renewables Now",
   "announced": "2026-12-08",
-  "date_added": "2026-12-08"
+  "date_added": "2026-12-08",
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-menas-solar-megaprojects-usher-in-the-era-of-large-scale-battery-storage/"
+  ]
  },
  {
   "type": "Project",
@@ -1900,15 +1917,16 @@
   "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMVlwYkQ0dWs5eTlHelVnSUZJWkRZbnJndnN0Tk1ZVGtfMkJpckVFUkR6dXU2eDVKQnpJTXd6VTR4SkNtNUVJUVNCWTBCNk9LandtRWktbkYtWTdxSGZabXpkVE9SOFdqRjVBdFQ3WU95RnpLcU9tLUdBZ1NZN1hXSFpxMVNqYUJlaW5Jc09qSzNfeXZSSXp3YmwyU1JMY0NFZExDTg?oc=5",
   "headline": "AMEA Power secures US$326 million for 1.5 GWh Egypt BESS portfolio - ESS News",
   "announced": "2026-12-11",
-  "date_added": "2026-12-11"
+  "date_added": "2026-12-11",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
   "region": "MENA",
   "country": "Egypt",
-  "developer": null,
-  "offtaker": null,
-  "project_name": null,
+  "developer": "Scatec",
+  "offtaker": "Egypt Aluminium",
+  "project_name": "Dandara",
   "mw": null,
   "mwh": 3900.0,
   "duration_hrs": null,
@@ -1925,7 +1943,13 @@
   "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRXFjeFhEX2dDT2JSaU5yRzl0ZnJFTmxlVzBkMG1EWUZCUkdORWtxX2lkazJfQ2pZZ2Z4OGk1SDlOYVpJTWRoRG1FMnNONXdmeHpkWnNsU05QcmJ5NXpzeTRwSnZlSnlNeGI5TVRZUnhaMnZGaTZqcmllRFVRa0lqejg4QnEwSmNMZUhoWkg1T25RbzBESTlucmc2dTg5b0M0dE56NWpJZUtUSWlZT2sw?oc=5",
   "headline": "EBRD weighs funding for 1.95 GW solar, 3.9 GWh battery project in Egypt - pv magazine Global",
   "announced": "2026-11-30",
-  "date_added": "2026-11-30"
+  "date_added": "2026-11-30",
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://www.pv-magazine.com/2026/11/30/ebrd-weighs-funding-for-1-95-gw-solar-3-9-gwh-battery-project-in-egypt/",
+   "https://www.pv-magazine.com/2026/10/29/scatec-secures-217-million-for-egypt-smelter-solar-plus-storage-plant/"
+  ],
+  "capex": "$217 million"
  },
  {
   "type": "Project",
@@ -1950,7 +1974,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbHRsUzN3aWhwVHRuZVJYeG1hS21TYTB2S1o1azdYSXhvR3UtX1E0N1BCRFdNTU9oRE5UblhfMEtHSS1NWHNJMjctWkFud0x1Q29uVndwNXplbWxlREl5RXB6WmQ4aGY3bWFRRHlQWmFQdm9USGppMHNPanFkVThvNjdrYklsY3lGX2NNQ2d1ak1SMTc4QkE?oc=5",
   "headline": "Oasis Ararat battery storage reaches financial close with 308MWh in North West - Energy News Network",
   "announced": "2026-12-08",
-  "date_added": "2026-12-08"
+  "date_added": "2026-12-08",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -1975,7 +2000,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORGlFaW9kbHlfNGk1TVZsa1JpZWJtMlp6cFk1ZzlyQXB2YTV2cFpDbkVJb2FQZnE1YWNHbEFDZXkyX3dBazFMeU91bm1yclc5RmJpaXBHVnhCNVJpNWpBUjZSSkdHVXdZcmFvT3JjUDY3RUdiWHI5Y25GdmFKb2h1aHdmX3NObnoteXppYlQwS0JzaUJQUHA0OHR4dV8wVk96QVA2bW1sQ2lJSUVtMGlxQ2NSdmhlTS02NjVkZm1JZS1lUDVaTVZQQ2FYRmRROXg2cnpQVm5WVy1GMkllQlRlMWdB?oc=5",
   "headline": "Scatec reaches financial close and begins construction of 123 MW Haru battery storage project in South Africa - Green Building Africa",
   "announced": "2026-12-12",
-  "date_added": "2026-12-12"
+  "date_added": "2026-12-12",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -2000,13 +2026,14 @@
   "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQLW1fbnpKNFpBVlNoVVN3TUU4dlhmd1JNTGl0cXMwWm12cWh2RTF3Ui0wbnppZ2RDakdBVGd2U2lEVzI2MEZhOW03WnBSZjQzR3BpUUo3ZjBoUDFoSUMzM2lFZVl1bzRVQVBoRUgtV0w2YnY3ZVM2MlB6cTBCMFY4YW93YmFESk1KR0YwZmFNZzZ2OUJ3YU5uQmtBam5jYldTUXRjYl8xc2RGaU02MkhZdUI5ejRfRUR0a3UwU3M2QQ?oc=5",
   "headline": "Coal India Wins 975 MW Solar Project With 2,540 MWh BESS in Rajasthan - Saur Energy",
   "announced": "2026-12-10",
-  "date_added": "2026-12-10"
+  "date_added": "2026-12-10",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
   "region": "East and Southeast Asia",
   "country": "China",
-  "developer": null,
+  "developer": "China Southern Power Grid Energy Storage",
   "offtaker": null,
   "project_name": null,
   "mw": 100.0,
@@ -2025,7 +2052,12 @@
   "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWVVaaDZwWHgzWG1lWGdUVWtjY3hOSGprM21OenQyMG85dWdDYmtjd2lYVEhZYTU1NC1VOWpPaUh6SGdXWjJYaVlxNDJEeE5ybkxYOUlNbWIwZ2RIZUNZcXlBeG9sNFVINVdvVWdFMlRCY19Pdy1lT2F0OFpmcC1vaVFNWThJa2lzOVlMOEkyQzYxZjFtMmhWN0RfRkU2QkVTTjNORXJzVzRlUk0tX0hqRm9TUVFacmEyQlE?oc=5",
   "headline": "China connects 100 MW/400 MWh grid-forming vanadium flow battery storage plant - pv magazine Global",
   "announced": "2026-12-04",
-  "date_added": "2026-12-04"
+  "date_added": "2026-12-04",
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://www.pv-magazine.com/2026/12/04/china-connects-100-mw-400-mwh-grid-forming-vanadium-flow-battery-storage-plant/"
+  ],
+  "capex": "CNY 490 million"
  },
  {
   "type": "Project",
@@ -2050,7 +2082,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQ1pGQi1lNE1LQ1N2V2N5NE9JakhqM1VTS3ROYTlMcEU5bHRhbzNiSnRZSHpTcHBOQ3pHbUUxYnNBZExpX2ZOMkRRMEZUT2VkeEVQdS1seEdvTVdxWmFyeVBVZWFvN0tMNnMwWklIUVBnbHJ2aXVONUNFOURDVDRxaGE2UFB3X0o1ZHFmVzRRR3Fma1F2LTF5enpJc19ZSkxYaVdrMmRyU1ZqVlZ5M3BZTjd4Q2JCbFBpSW9r?oc=5",
   "headline": "Banpu Energy Australia acquires 300 MWh Riverina BESS for $200 million - pv magazine Australia",
   "announced": "2026-12-11",
-  "date_added": "2026-12-11"
+  "date_added": "2026-12-11",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -2076,7 +2109,8 @@
   "headline": "Fluence to retrofit 408MWh AC-coupled BESS at Victoria's Glenrowan solar PV plant in Australia - Energy-Storage.News",
   "announced": "2026-12-01",
   "date_added": "2026-12-01",
-  "capex": null
+  "capex": null,
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -2101,7 +2135,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYXhjWjNlOXB4cFVKSDJ6QXYwSFctcTBHWXRHR1llV29PLUkzZUxmb1VPRjhEX2pIN1BjM2JvQl9vYXAtWGs2dFI0REhTU0pkZW9BNFIyc25oYWwxaHVWSGhoR3RDTUF2bkphaHFkZWJUdl9qZE00WmVqM0cxbFBqREQ2YThkbVY5YkdzV2w1YWlzd2QzcWc4TW9EcEJnNWRKM2tBcTV1UTh0WVlQaWJPUVp3?oc=5",
   "headline": "2.5GWh Kerang BESS leads week of storage-backed EPBC Act referrals in Australia - Energy-Storage.News",
   "announced": "2026-11-30",
-  "date_added": "2026-11-30"
+  "date_added": "2026-11-30",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -2110,9 +2145,9 @@
   "developer": "Energy Vault",
   "offtaker": null,
   "project_name": "Stoney Creek",
-  "mw": null,
+  "mw": 125.0,
   "mwh": 1000.0,
-  "duration_hrs": null,
+  "duration_hrs": 8.0,
   "grid_zone": null,
   "revenue_model": null,
   "status": "Construction",
@@ -2127,7 +2162,12 @@
   "headline": "Energy Vault Secures Australian Grid Approval for 1 GWh Stoney Creek BESS, Advances Construction for Flagship Australian Build, Own & Operate Asset - Business Wire",
   "announced": "2026-12-09",
   "date_added": "2026-12-09",
-  "capex": null
+  "capex": null,
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://finance.yahoo.com/energy/articles/energy-vault-shift-selling-batteries-123500234.html",
+   "https://finance.yahoo.com/news/energy-vault-enervest-stoney-creek-091550281.html"
+  ]
  },
  {
   "type": "Project",
@@ -2153,7 +2193,8 @@
   "headline": "Spanish developer secures LTESA with NSW government for 1.2 GWh Goonumbla BESS - pv magazine Australia",
   "announced": "2026-12-10",
   "date_added": "2026-12-10",
-  "capex": null
+  "capex": null,
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
@@ -2178,7 +2219,8 @@
   "source_url": "https://news.google.com/rss/articles/CBMihANBVV95cUxQek1xWjZnWW5sSzJfb2M3UXhpdFF0N01HNExlS1FyQ0NUSXZHRTVtV1ppNy0tWWZlUENtQk84UmQ2Tm9oQU0yMmxwZXZHOUxfSW1VTlRGbkpBZTRyTEtYdy15alFXSGJjWjNfSC1JQjZLYVNVenZwRmNwYjNOLVA0Rm1rTlF3M2Fhb041eHhzODNVYVNhSGVPeGFjS3VfNUNxOU9KNDVqZHM4aGtZSThMYldEY29jUlk3ejgwSlgtVjVzS1B5MWtncE9QZzNsQXZMaWRqak9STTBNTjFqQ1lxZWVFWXpDLVF0TXNyMWx3ckRiSXNiMk1OQU55S3N2WVBZSElaVWFBaWRId0UxQTJPRTBVSTlYdHFpeTh0bnJrREtoOXpZVGxOSHpWSjJINXFBdnZoYXpESTk4Vm1VMEg4ZzJ4RnNoNFF4dEo1OGtXRkpJZFB2QWxTVFAyVmwxWDR6cnBFVlVhcV8wbTNwcDVsZUFUR3VKcmtqcmdXQnNySnNnS1VY?oc=5",
   "headline": "Energy Vault Delivers Full Capacity 200MW Operation Ahead of Schedule while Achieving its First R2 Grid Interconnection Milestone in Australia for ACEN’s New England Battery Energy Storage System in New South Wales - Business Wire",
   "announced": "2026-12-03",
-  "date_added": "2026-12-03"
+  "date_added": "2026-12-03",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Tender",
@@ -2203,18 +2245,19 @@
   "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZ04zOU5Mek1GMXhybzh0ODVZcF8xODBKME9jTFlSV0RMT0lCTG91MUxlQWdOaG5EUU85cXBfUVVtUHpMcFhSYjk3N1FRNUJXalpnN3dKWUE0cjR1UWtTR3lqMXZaRWRPYjliNnIzUlhoanFwT0wzOXEzZm0teUFVMUlkeFl2OC1KOHpremY1V19sTmdYNk5zQWJMeDhOdU5uZnBKSXF2ekVTWDVqcW1sQVJybDJ0NVhybkg3RGlKZEY4dFpqb1dB?oc=5",
   "headline": "NHPC Invites Bids For Solar-Plus-BESS Project At 1,200 MW Jalaun Solar Park In Uttar Pradesh - SolarQuarter",
   "announced": "2026-12-07",
-  "date_added": "2026-12-07"
+  "date_added": "2026-12-07",
+  "money_checked": "2026-12-30"
  },
  {
   "type": "Project",
-  "region": "Unassigned",
-  "country": null,
+  "region": "Oceania",
+  "country": "Australia",
   "developer": "Edify Energy",
   "offtaker": null,
   "project_name": null,
-  "mw": null,
+  "mw": 540.0,
   "mwh": 3700.0,
-  "duration_hrs": null,
+  "duration_hrs": 6.9,
   "grid_zone": null,
   "revenue_model": null,
   "status": null,
@@ -2228,7 +2271,12 @@
   "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdVR6WFJ3Z3BoRXVnLWt2S21leTdqMC1EdE1vUWhrUm9fSUJFbjhrMkR1SWhUM0FCUTVmRFNqTVhkWmhIcktwQkpneERIUTBVU05PWm5Sb3lXOUttNXpHdENJd2lPSjEyQ3NVb2tVOUdaNVZmN3ZCdGVtamw3MGtqTmUyNlQ5YTNodnRIeHNvLWVRMjhZQk9iZnBfcnJBYTVKdl9sVkI2M1BnRVM3a1ZEVEt4SEZDNHZp?oc=5",
   "headline": "Edify Energy awarded 3.7 GWh of bids across two NSW Roadmap tenders - pv magazine Australia",
   "announced": "2026-12-10",
-  "date_added": "2026-12-10"
+  "date_added": "2026-12-10",
+  "money_checked": "2026-12-30",
+  "extra_sources": [
+   "https://www.pv-magazine.com/2026/12/10/australias-edify-energy-wins-3-8-gwh-across-state-tenders/",
+   "https://www.pv-magazine.com/2026/12/02/solar-and-battery-hybrid-projects-prominent-in-latest-cis-tender-2/"
+  ]
  },
  {
   "type": "Tender",
@@ -6252,31 +6300,6 @@
  },
  {
   "type": "Project",
-  "region": "MENA",
-  "country": "Egypt",
-  "developer": "Scatec",
-  "offtaker": "Egypt Aluminium",
-  "project_name": "Dandara",
-  "mw": null,
-  "mwh": null,
-  "duration_hrs": null,
-  "grid_zone": null,
-  "revenue_model": null,
-  "status": "Financed",
-  "capex": "$217 million",
-  "auction_name": null,
-  "award_price": null,
-  "battery_supplier": null,
-  "chemistry": null,
-  "integrator": null,
-  "pcs_supplier": null,
-  "modeling_constraints": null,
-  "source_url": "https://www.pv-magazine.com/2026/12/30/solar-yearbook-2026-menas-solar-megaprojects-usher-in-the-era-of-large-scale-battery-storage/",
-  "headline": "Solar Yearbook 2026: MENA’s solar megaprojects usher in the era of large-scale battery storage",
-  "date_added": "2026-12-30"
- },
- {
-  "type": "Project",
   "region": "Europe",
   "country": "Germany",
   "developer": "Firmengruppe Appl",
@@ -8752,5 +8775,180 @@
   "headline": "Spain advances 225.6 MW of battery storage projects in Badajoz - ESS News",
   "announced": "2026-07-14",
   "date_added": "2026-07-14"
+ },
+ {
+  "type": "Project",
+  "region": "Europe",
+  "country": "Germany",
+  "developer": "Metlen",
+  "offtaker": "Nofar Energy",
+  "project_name": null,
+  "mw": 155.0,
+  "mwh": null,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "M&A",
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRlVfajdObjNoS1NFVjBYUDZBckUwWjBoMURnekNINFdlcGZiQjlxUU1yX09jaHItWFdJMVUyVVE5Q2VwYy1GMEZEX3BOeE9jZW1kRHA4ZlVIZHptNlJJZExGejlIMTVfXzFJdTFTUFpjNkhIZ1RZLU00cDJ6T2RkYQ?oc=5",
+  "headline": "METLEN to sell 155MW German BESS portfolio to Nofar Energy - Yahoo Finance",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "Europe",
+  "country": "Romania",
+  "developer": null,
+  "offtaker": null,
+  "project_name": null,
+  "mw": null,
+  "mwh": 99.6,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "M&A",
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYktFaEl1N0ZXb2dBZW5QdVFFM3ZnbUZ2eDVqaURhT1RxejlGQktUc0NZRmxpMlVkTl80TG80R0VzZDhGUGdubGl0YUkxMFkyUlhsNks4eDI2NVJLRlNUZU9uWXlFNkR4WjV4cjBPVVhNdk56dnhKYnY4TUdoeVF3WGdLUkgyN2twOEo5T0hWNndWRnh2NWc?oc=5",
+  "headline": "Romania's Winners Holding, Finas sell stake in 99.6 MWh BESS - SeeNews",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "Europe",
+  "country": "Denmark",
+  "developer": "European Energy",
+  "offtaker": null,
+  "project_name": null,
+  "mw": null,
+  "mwh": 125.0,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "Announced",
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNM2dmU3JPek00NE5waDE1ZmRqdTMzakRIcnotZDl5SzhBUWlaSHhSQWYyaFFrVWdQWERfeVVjZnBtMXlMdE9vTDdMUG16bF9tWVJwT3VQdnZYbWZTM3ZraS1ZNXJiRUJraWViVEJ1dw?oc=5",
+  "headline": "European Energy Adds 125 MWh Battery at Danish Solar Park - ESG News",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "East and Southeast Asia",
+  "country": "Thailand",
+  "developer": null,
+  "offtaker": "GULF",
+  "project_name": null,
+  "mw": null,
+  "mwh": 495.0,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "Announced",
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": "HiTHIUM",
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcDNKVFpsTl9vTUJDcjhuRTdYYXFzZjB3NG03WlpleF9lc0R4WWNSME52NkR6di1jWXgxN24xeWs2LVlSTHRudUhxT0p3YXRaOGFGRVM5MG1VOUJCQTRZcTR5clQ5ZmI2ckpjZDdrV1NzaGUzR2NSRGFFeHIzSGYzWU9SaWhudlZBQ3NwNTVIOFJYbEdSMWV6YWdhSlc?oc=5",
+  "headline": "HiTHIUM and GULF sign 495 MWh BESS agreement in Thailand - Renewable Watch",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "Europe",
+  "country": "France",
+  "developer": null,
+  "offtaker": null,
+  "project_name": "GEG",
+  "mw": null,
+  "mwh": 64.0,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": null,
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": "CATL",
+  "chemistry": null,
+  "integrator": "Entech",
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://www.notebookcheck.net/CATL-takes-sodium-ion-batteries-mainstream-with-Tener-ESS-projects.1492341.0.html",
+  "headline": "CATL takes sodium-ion batteries mainstream with Tener ESS projects",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "Europe",
+  "country": "France",
+  "developer": null,
+  "offtaker": null,
+  "project_name": "COMAX",
+  "mw": null,
+  "mwh": 134.0,
+  "duration_hrs": null,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": null,
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": "CATL",
+  "chemistry": null,
+  "integrator": "Entech",
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://www.notebookcheck.net/CATL-takes-sodium-ion-batteries-mainstream-with-Tener-ESS-projects.1492341.0.html",
+  "headline": "CATL takes sodium-ion batteries mainstream with Tener ESS projects",
+  "date_added": "2026-12-30"
+ },
+ {
+  "type": "Project",
+  "region": "Latin America",
+  "country": "Chile",
+  "developer": null,
+  "offtaker": null,
+  "project_name": "BESS Salvador",
+  "mw": 50.0,
+  "mwh": 250.0,
+  "duration_hrs": 5.0,
+  "grid_zone": null,
+  "revenue_model": null,
+  "status": "Operational",
+  "capex": null,
+  "auction_name": null,
+  "award_price": null,
+  "battery_supplier": null,
+  "chemistry": null,
+  "integrator": null,
+  "pcs_supplier": null,
+  "modeling_constraints": null,
+  "source_url": "https://www.pv-magazine-latam.com/2026/12/30/aurora-reclama-mayor-transparencia-en-la-remuneracion-de-las-baterias-en-chile/",
+  "headline": "Aurora reclama mayor transparencia en la remuneración de las baterías en Chile",
+  "date_added": "2026-12-30"
  }
 ]
