@@ -1,7 +1,7 @@
 [
  {
   "market": "Germany",
-  "event": "Deadline to invest in batteries under network tariff reform",
+  "event": "Deadline to invest in batteries under AgNes tariff reform",
   "date": "2026-12-31",
   "type": "Other",
   "url": "https://www.msn.com/es-es/noticias/otras/bundesnetzagentur-cierra-la-reforma-de-tarifas-de-red-en-alemania-y-fija-el-31122026-para-invertir-en-bater%C3%ADas/ar-AA2ke0Hz"
@@ -15,29 +15,43 @@
  },
  {
   "market": "Oman",
-  "event": "20MW CO2 battery storage pilot advisory contracts bid deadline",
+  "event": "20MW CO2 battery storage pilot advisory contracts bidding",
   "date": "2027-01-25",
   "type": "Bid deadline",
   "url": "https://www.utilities-me.com/news/nama-pwp-co2-storage-pilot-tenders"
  },
  {
   "market": "Oman",
-  "event": "20MW CO2 Battery Storage Pilot Advisory Contracts",
+  "event": "20MW CO2 battery storage pilot advisory contracts bidding",
   "date": "2027-01-26",
   "type": "Bid deadline",
   "url": "https://www.utilities-me.com/news/nama-pwp-co2-storage-pilot-tenders"
  },
  {
   "market": "India",
-  "event": "Solar projects power procurement tender second deadline",
+  "event": "Punjab State Power Corporation solar project tender second round bid submission",
   "date": "2027-02-03",
   "type": "Bid deadline",
   "url": "https://www.mercomindia.com/daily-news-wrap-up-indias-top-battery-energy-storage-tenders-in-2026"
  },
  {
   "market": "India",
-  "event": "Solar projects power procurement tender first deadline",
+  "event": "Punjab State Power Corporation solar project tender first round bid submission",
   "date": "2027-02-04",
+  "type": "Bid deadline",
+  "url": "https://www.mercomindia.com/daily-news-wrap-up-indias-top-battery-energy-storage-tenders-in-2026"
+ },
+ {
+  "market": "India",
+  "event": "Punjab State Power Corporation solar project tender second round bid opening",
+  "date": "2027-02-05",
+  "type": "Bid deadline",
+  "url": "https://www.mercomindia.com/daily-news-wrap-up-indias-top-battery-energy-storage-tenders-in-2026"
+ },
+ {
+  "market": "India",
+  "event": "Punjab State Power Corporation solar project tender first round bid opening",
+  "date": "2027-02-08",
   "type": "Bid deadline",
   "url": "https://www.mercomindia.com/daily-news-wrap-up-indias-top-battery-energy-storage-tenders-in-2026"
  },
@@ -50,21 +64,21 @@
  },
  {
   "market": "Mexico",
-  "event": "Extension of registration for strategic storage call",
+  "event": "Strategic energy storage project registration deadline",
   "date": "2027-03-01",
   "type": "Bid deadline",
   "url": "https://www.industrialinfo.com/iirenergy/industry-news/article/amrica-latina-acelera-el-almacenamiento-con-bateras-brasil-subasta-en-diciembre-y-mxico-extiende-su---364883"
  },
  {
   "market": "Brazil",
-  "event": "Transmission auction featuring first battery storage contracting (Leilão de Transmissão nº 1/2027)",
+  "event": "Transmission auction with battery storage (Leilão de Transmissão nº 1/2027)",
   "date": "2027-04-30",
   "type": "Auction",
   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/primeiro-leilao-com-contratacao-de-baterias-na-transmissao-marcado-para-2027-tem-edital-enviado-para-o-tcu"
  },
  {
   "market": "Germany",
-  "event": "Further tender for two gigawatts",
+  "event": "Further power plant capacity auction",
   "date": "2027-05-01",
   "type": "Auction",
   "url": "https://www.boerse-express.com/news/articles/rwe-aktie-die-klage-bremst-die-ausschreibung-nicht-972181"
